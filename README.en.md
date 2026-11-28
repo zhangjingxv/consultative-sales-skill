@@ -5,11 +5,11 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.8.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.9.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
-This version deepens conversation mechanics: distinguish sharing, questions, feelings
+The conversation foundations distinguish sharing, questions, feelings
 and boundaries; respond to specific content and contribute truthful information;
 revise judgments after correction. Do not force a recap, question or advice into every
 turn. This updates skill instructions, examples and checks, not model weights or a
@@ -34,6 +34,9 @@ Actual customer feedback informs the next action; relationship and deal outcomes
 
 The language links above switch this GitHub documentation only. They do not save
 a language preference or change the skill's output language.
+
+The WeChat playbook contains five synthetic exchanges in Chinese and a reusable
+single-message multiline draft. [WeChat playbook](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 ## Main reference modules
 
@@ -220,7 +223,7 @@ python3 -m unittest discover -s tests -v
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-An independent agent's actual replies to six original synthetic requests, reviewed
+For v1.8.0, an independent agent's actual replies to six original synthetic requests, reviewed
 by the coordinating agent, are in the [v1.8.0 behavioral spot check](tests/behavioral-review-1.8.0.md).
 This is a limited check, not an automatically scored model evaluation or proof of
 real relationship or sales results. Historical records remain available for

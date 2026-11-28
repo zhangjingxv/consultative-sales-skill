@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.8.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.9.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+微信短回复覆盖催交期、补数量、供方报货、熟客闲聊和致谢。手册包含五组虚构来回对照和可用于 Solvra 起草的单条分段示例。[微信短回复手册](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 面向 B2B 与项目型销售，帮助你成为理解客户、值得长期信赖的合作伙伴，让合适的产品匹配真实需求。
 
@@ -147,6 +149,6 @@ python3 -m unittest discover -s tests -v
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移和文案风险检查。测试通过不证明所有模型回答正确或真实销售效果。
 
-本版 6 个原创合成场景的独立代理实际回复及协调代理复核见 [v1.8.0 行为抽查](tests/behavioral-review-1.8.0.md)。这是有限行为抽查，不是自动评分的模型评测或真实关系、销售效果证明。历史记录保留在 [v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+历史行为抽查记录见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

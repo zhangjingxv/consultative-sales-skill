@@ -19,7 +19,7 @@ GitHub 的「中文 / English」链接只切换说明文档，不保存输出语
 
 三项分别判断，不打信任分、不算成交概率：有关系无需求，正常来往但不硬推；有需求而产品不匹配，如实说明；匹配但顾虑未解，先理解并落实验证；必要条件确认且客户愿意购买时，提出具体采购动作。
 
-先识别本轮是「自然联系／业务推进／修改表达」。关系交流可以止于关心或共同话题，不要求转销售；业务推进给一个能落实的动作。默认直接协助办事，用户明确要求练习时才训练。短回复先用本入口，遇到具体阻塞再读对应参考。
+先识别本轮是「自然联系／业务推进／修改表达」。关系交流可以止于关心或共同话题，不要求转销售；业务推进给一个能落实的动作。默认直接协助办事，用户明确要求练习时才训练。微信短回复读取[渠道手册](references/channel-playbooks.md)的微信部分，其他短回复先用本入口。
 
 ## 不可突破的边界
 
@@ -96,7 +96,7 @@ GitHub 的「中文 / English」链接只切换说明文档，不保存输出语
 - 等待、沉默、联系依据与消息节奏：[self-regulation-and-rhythm.md](references/self-regulation-and-rhythm.md)
 - 语速、电话、会议现场与书面表达：[delivery-and-presence.md](references/delivery-and-presence.md)
 - 幽默的分寸、关系维护与越界停止线：[humor-and-rapport.md](references/humor-and-rapport.md)
-- 微信、电话、会议、投诉及会后纪要：[channel-playbooks.md](references/channel-playbooks.md)
+- 微信短回复与单条分段草稿、电话、会议、投诉及会后纪要：[channel-playbooks.md](references/channel-playbooks.md)
 - ICT 技术和商业事实边界：[ict-sales-boundaries.md](references/ict-sales-boundaries.md)
 - 实际客户反馈、关系变化与成交结果复盘：[coaching-loop.md](references/coaching-loop.md)
 - 理解客户、持续兑现、信任修复与边界：[ethics-and-trust.md](references/ethics-and-trust.md)
