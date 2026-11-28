@@ -5,7 +5,7 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.9.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.9.1 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
@@ -35,8 +35,9 @@ Actual customer feedback informs the next action; relationship and deal outcomes
 The language links above switch this GitHub documentation only. They do not save
 a language preference or change the skill's output language.
 
-The WeChat playbook contains five synthetic exchanges in Chinese and a reusable
-single-message multiline draft. [WeChat playbook](skills/consultative-sales-communication/references/channel-playbooks.md)
+The WeChat playbook covers when to reply, wait for the customer to finish,
+and follow up. It includes synthetic Chinese exchanges and a reusable multiline
+draft for a single message. [WeChat playbook](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 ## Main reference modules
 

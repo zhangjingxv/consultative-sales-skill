@@ -11,11 +11,21 @@ feasibility. Carry forward the confirmed model and scope when asking for quantit
 When a supplier reports stock, ask for the one missing fact needed for the quote.
 Use the established tone with familiar contacts. A simple thank-you can close a turn.
 
+Reply promptly to a clear new question, including one attached to a thank-you.
+When the customer is visibly still supplying details for the same request, wait
+for the turn to finish and respond to the details together. Prioritize urgent
+stock or delivery checks and route them to someone who can verify the result.
+When the same check is already in progress, carry forward the earlier acknowledgment
+and wait for a verified update or the agreed checkpoint. If asked directly for
+status, give the current facts. Keep agreed checkpoints even when the outcome
+is still pending. Use [follow-up priority](follow-up-and-pipeline.md) for outbound
+follow-up based on an agreement, relevant new evidence, or a service obligation.
+
 One sentence may suffice. A natural line break can separate thoughts inside
 the same draft. Preserve exact model, price, quantity and time details. Keep
 requested dates and supplier-reported availability distinct from verified facts.
 See the [Chinese channel playbook](../../../references/channel-playbooks.md) for
-five synthetic exchanges and a reusable multiline draft.
+synthetic exchanges and a reusable multiline draft.
 
 In a drafting integration, keep the customer-facing body separate from checks
 and route to human review when facts are insufficient. A multiline body is one

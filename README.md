@@ -2,9 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.9.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.9.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
 
-微信短回复覆盖催交期、补数量、供方报货、熟客闲聊和致谢。手册包含五组虚构来回对照和可用于 Solvra 起草的单条分段示例。[微信短回复手册](skills/consultative-sales-communication/references/channel-playbooks.md)
+微信短回复覆盖催交期、补数量、供方报货、熟客闲聊和致谢。手册也说明什么时候接话、什么时候等对方说完、什么时候按约反馈，并提供虚构对照和单条分段草稿。[微信短回复手册](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 面向 B2B 与项目型销售，帮助你成为理解客户、值得长期信赖的合作伙伴，让合适的产品匹配真实需求。
 
