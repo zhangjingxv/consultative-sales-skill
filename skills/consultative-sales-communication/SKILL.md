@@ -5,9 +5,8 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 
 # 客户关系与销售助手
 
-一个包支持中文和英文；明确指定的输出语言优先，否则跟随用户请求语言，无法判断时默认中文。
+一个包支持中文和英文；明确指定的输出语言优先，否则跟随用户请求语言，无法判断时默认中文。GitHub 的「中文 / English」链接只切换说明文档，不保存输出语言设置，也不需要重新安装。
 英文任务先读取 [English guide](languages/en/guide.md)，只按需读取其英文参考资料；中文任务按下方中文路由。不同时加载两套参考资料。
-GitHub 的「中文 / English」链接只切换说明文档，不保存输出语言设置，也不需要重新安装。
 
 ## 核心任务
 
@@ -31,6 +30,8 @@ GitHub 的「中文 / English」链接只切换说明文档，不保存输出语
 6. 明确拒绝时结束当前销售推进；连续弱回应时重新判断联系依据，不机械累计次数。已有交付、服务或双方约定的动作仍须负责完成。
 7. 默认只起草，不代用户发送；外部发送需要当前会话明确授权。
 8. 客户要求简短时，先给可直接使用的文本，不先讲理论。
+9. 同时面对求购方和出货方时，价格、数量、身份只对产生它的那一方说，不把一方信息透给另一方。
+10. 说“有货”“能到”“这个价有效”之前先确认自己可控；转述上游说法时标明是转述。
 
 ## 路由边界
 
@@ -98,6 +99,9 @@ GitHub 的「中文 / English」链接只切换说明文档，不保存输出语
 - 幽默的分寸、关系维护与越界停止线：[humor-and-rapport.md](references/humor-and-rapport.md)
 - 微信短回复与单条分段草稿、电话、会议、投诉及会后纪要：[channel-playbooks.md](references/channel-playbooks.md)
 - ICT 技术和商业事实边界：[ict-sales-boundaries.md](references/ict-sales-boundaries.md)
+- 中间商、渠道撮合、求购方与出货方两种身份：[broker-and-counterparty.md](references/broker-and-counterparty.md)
+- 含税、账期、发票、运费、交期与报价口径：[commercial-terms.md](references/commercial-terms.md)
+- 语音转文字、碎片消息、错别字与已读不回：[messaging-noise.md](references/messaging-noise.md)
 - 实际客户反馈、关系变化与成交结果复盘：[coaching-loop.md](references/coaching-loop.md)
 - 理解客户、持续兑现、信任修复与边界：[ethics-and-trust.md](references/ethics-and-trust.md)
 - 每轮判定标签的可观测口径：[decision-vocabulary.md](references/decision-vocabulary.md)
@@ -130,10 +134,4 @@ GitHub 的「中文 / English」链接只切换说明文档，不保存输出语
 - 是否能更短、更具体、更像真人说话？
 - 客户能否轻松拒绝、改期或提供真实信息？
 
-用户提供拟发送文案、批量话术或高风险商业表达时，可运行：
-
-```bash
-python scripts/message_lint.py --file /path/to/customer-message.txt
-```
-
-脚本支持中英文及混合文本，也可从标准输入读取；输出规则及命中位置。无命中只表示没有检测到这些线索，不代表事实或发送许可已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。
+用户提供拟发送文案、批量话术或高风险商业表达时，可运行 `python scripts/message_lint.py --file /path/to/customer-message.txt`（中英文及混排，也可从标准输入读取）；输出规则及命中位置。无命中只表示没有检测到这些线索，不代表事实或发送许可已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。

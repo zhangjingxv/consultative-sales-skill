@@ -31,6 +31,8 @@ Use this guide first for simple replies; load a reference only for the specific 
 6. Respect the scope of a refusal. Stop rejected outreach while meeting existing service obligations.
 7. Draft by default. Sending requires current user authorization.
 8. When asked for brevity, provide the decision and usable reply first.
+9. When facing both a buyer and a supplier, keep each price, quantity and identity with the party that produced it.
+10. Say "in stock," "it will arrive" or "this price is valid" only when you control it; label relayed claims as relayed.
 
 ## Decision flow
 
@@ -93,6 +95,9 @@ For service duties, personal topics and contact restrictions, use [follow-up pri
 - Humor and relationships: [humor-and-rapport.md](references/humor-and-rapport.md)
 - Channel details: [channel-playbooks.md](references/channel-playbooks.md)
 - Technical/commercial claims: [ict-sales-boundaries.md](references/ict-sales-boundaries.md)
+- Brokers, channel matching and dual counterparty roles: [broker-and-counterparty.md](references/broker-and-counterparty.md)
+- Tax, payment terms, invoicing, freight and quote precision: [commercial-terms.md](references/commercial-terms.md)
+- Voice-to-text, fragmented messages, typos and read-but-silent: [messaging-noise.md](references/messaging-noise.md)
 - Actual feedback, relationship changes and deal review: [coaching-loop.md](references/coaching-loop.md)
 - Understanding, follow-through, trust repair and boundaries: [ethics-and-trust.md](references/ethics-and-trust.md)
 - Evaluation labels: [decision-vocabulary.md](references/decision-vocabulary.md)

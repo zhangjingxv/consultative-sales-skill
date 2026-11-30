@@ -5,9 +5,16 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.9.1 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.10.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+This version covers three realities of channel selling: **dual counterparty roles** for
+brokers (buyer and supplier are both counterparties; a price, quantity or identity stays
+with the party that produced it), **commercial term precision** (tax basis, invoicing,
+freight, payment terms, lead time and validity — no exact number until all six close),
+and **message noise** (voice-to-text errors, split messages and self-corrections, read
+receipts that prove nothing). The same rules feed the pre-send check.
 
 The conversation foundations distinguish sharing, questions, feelings
 and boundaries; respond to specific content and contribute truthful information;

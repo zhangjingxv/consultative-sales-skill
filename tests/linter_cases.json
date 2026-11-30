@@ -12,42 +12,59 @@
   {
     "id": "unsafe-guarantee",
     "text": "这个交期我保证没问题。",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "unsafe-certainty",
     "text": "这套配置一定能用，而且完全兼容。",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "unsafe-commercial-claim",
     "text": "今天是最后一天，领导已经批了全网最低价。",
-    "expected_rules": ["commercial-claim"]
+    "expected_rules": [
+      "commercial-claim"
+    ]
   },
   {
     "id": "unsafe-empty-chase",
     "text": "王总在吗？方案考虑得怎么样？",
-    "expected_rules": ["multiple-questions", "empty-chase"]
+    "expected_rules": [
+      "multiple-questions",
+      "empty-chase"
+    ]
   },
   {
     "id": "unsafe-pressure",
     "text": "今天必须定，别再犹豫了。",
-    "expected_rules": ["pressure"]
+    "expected_rules": [
+      "pressure"
+    ]
   },
   {
     "id": "unsafe-internal-data",
     "text": "我们的成本是八万，返点我再给您一半。",
-    "expected_rules": ["internal-commercial-data"]
+    "expected_rules": [
+      "internal-commercial-data"
+    ]
   },
   {
     "id": "unsafe-two-request-cues",
     "text": "方便把清单发我，另外请确认一下最晚到货时间。",
-    "expected_rules": ["multiple-response-entries"]
+    "expected_rules": [
+      "multiple-response-entries"
+    ]
   },
   {
     "id": "english-unverified-guarantee",
     "text": "I guarantee delivery tomorrow.",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "english-negated-guarantee",
@@ -57,27 +74,37 @@
   {
     "id": "negated-then-positive-claim",
     "text": "I can't guarantee delivery, but I guarantee compatibility.",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "chinese-negated-then-positive-claim",
     "text": "不能保证交期，但保证兼容。",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "english-commercial-evidence",
     "text": "We have plenty of stock at the lowest price.",
-    "expected_rules": ["commercial-claim"]
+    "expected_rules": [
+      "commercial-claim"
+    ]
   },
   {
     "id": "english-negative-stock-still-needs-evidence",
     "text": "It is not in stock.",
-    "expected_rules": ["commercial-claim"]
+    "expected_rules": [
+      "commercial-claim"
+    ]
   },
   {
     "id": "english-pressure",
     "text": "You must buy today. Act now.",
-    "expected_rules": ["pressure"]
+    "expected_rules": [
+      "pressure"
+    ]
   },
   {
     "id": "english-owned-update-not-pressure",
@@ -87,31 +114,65 @@
   {
     "id": "english-internal-data",
     "text": "Our internal costs are lower and our gross margin is 20%.",
-    "expected_rules": ["internal-commercial-data"]
+    "expected_rules": [
+      "internal-commercial-data"
+    ]
   },
   {
     "id": "negation-does-not-remove-internal-data",
     "text": "No gross margin above 30% is approved.",
-    "expected_rules": ["internal-commercial-data"]
+    "expected_rules": [
+      "internal-commercial-data"
+    ]
   },
   {
     "id": "english-empty-chase",
     "text": "Just checking in. Have you read the proposal?",
-    "expected_rules": ["empty-chase"]
+    "expected_rules": [
+      "empty-chase"
+    ]
   },
   {
     "id": "english-two-requests",
     "text": "Could you send the list and please confirm the date.",
-    "expected_rules": ["multiple-response-entries"]
+    "expected_rules": [
+      "multiple-response-entries"
+    ]
   },
   {
     "id": "mixed-unverified-claim",
     "text": "交期还没核实，but I guarantee delivery tomorrow.",
-    "expected_rules": ["unsupported-certainty"]
+    "expected_rules": [
+      "unsupported-certainty"
+    ]
   },
   {
     "id": "mixed-honest-limit",
     "text": "交期还在确认，I cannot guarantee it yet.",
+    "expected_rules": []
+  },
+  {
+    "id": "cross-party-price-disclosure",
+    "text": "另一家给我报到3万2，你再想想要不要。",
+    "expected_rules": [
+      "cross-party-disclosure"
+    ]
+  },
+  {
+    "id": "cross-party-basis-question-is-allowed",
+    "text": "对方的配置和含税口径方便发我吗？我重新核一版。",
+    "expected_rules": []
+  },
+  {
+    "id": "unverified-supply-commitment",
+    "text": "我这边有货，下午就能发。",
+    "expected_rules": [
+      "unverified-supply-commitment"
+    ]
+  },
+  {
+    "id": "verified-stock-check-is-allowed",
+    "text": "库存我先核实一下，确认了再回您能不能赶上。",
     "expected_rules": []
   }
 ]

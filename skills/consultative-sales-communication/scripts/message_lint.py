@@ -84,6 +84,35 @@ RULES = [
         ),
         "客户可见文本可能泄露内部商业信息。 Review internal commercial information.",
     ),
+    (
+        "cross-party-disclosure",
+        "high",
+        re.compile(
+            r"另一家(?:给|报|出|说)|别家(?:给|报|出)|上家(?:给|报)|"
+            r"同行(?:给|报)的价|有人出到|对方给我的价|别人报的价|"
+            r"\b(?:another|other)\s+(?:supplier|vendor|customer|buyer)\s+"
+            r"(?:quoted|offered|gave|is\s+at)|"
+            r"someone\s+else\s+(?:quoted|offered|is\s+at)|"
+            r"the\s+other\s+side['’]s\s+price\b",
+            re.IGNORECASE,
+        ),
+        "可能把第三方价格或身份带进客户可见文本。 Check counterparty isolation.",
+    ),
+    (
+        "unverified-supply-commitment",
+        "high",
+        re.compile(
+            r"我(?:这边|们|们这边)(?:有货|有现货|能调到)|"
+            r"(?:马上|今天|明天|下午)(?:就能|可以)(?:发|到货)|"
+            r"直接给您发|货肯定在|肯定有货|"
+            r"\bwe\s+can\s+(?:ship|deliver)\s+(?:it\s+|them\s+)?right\s+away|"
+            r"we(?:'|’)ll\s+get\s+(?:it|them)\s+to\s+you\s+(?:today|tomorrow)|"
+            r"we\s+have\s+(?:it|them)\s+ready\s+to\s+ship|"
+            r"it(?:'|’)s\s+sitting\s+in\s+the\s+warehouse\b",
+            re.IGNORECASE,
+        ),
+        "可能承诺了未核实的货源或发货时间。 Verify stock control and lead time.",
+    ),
 ]
 
 # For certainty only, match a negation immediately before a cue. Never remove or suppress an
