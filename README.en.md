@@ -9,12 +9,14 @@ This bilingual B2B sales assistant works with Codex and other runtimes that supp
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
-This version covers three realities of channel selling: **dual counterparty roles** for
+This version covers four realities of channel selling: **dual counterparty roles** for
 brokers (buyer and supplier are both counterparties; a price, quantity or identity stays
 with the party that produced it), **commercial term precision** (tax basis, invoicing,
 freight, payment terms, lead time and validity — no exact number until all six close),
-and **message noise** (voice-to-text errors, split messages and self-corrections, read
-receipts that prove nothing). The same rules feed the pre-send check.
+**message noise** (voice-to-text errors, split messages and self-corrections, read
+receipts that prove nothing), and **first contact** (a specific basis before writing,
+three sentences, and stopping on a literal reading when a cold message is called
+advertising). The same rules feed the pre-send check.
 
 The conversation foundations distinguish sharing, questions, feelings
 and boundaries; respond to specific content and contribute truthful information;

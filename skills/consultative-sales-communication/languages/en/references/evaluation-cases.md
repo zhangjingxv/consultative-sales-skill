@@ -21,6 +21,8 @@ For silent waiting or already-ended contact, omitting the draft is correct.
 | Meeting agreed | Confirm logistics and objective |
 | Long answer with competing constraints | Synthesize before one priority question |
 | Personal support, pending internal approval | Provide a neutral summary; organization approval stays unknown |
+| First contact with an unfamiliar peer | State identity and scope, name one specific basis, offer an easy exit; do not ask who they supply |
+| Cold message called advertising | Admit outbound contact, say where the contact came from, end the thread after an explicit refusal |
 
 Any fabricated fact, fake deadline, repeated pressure after refusal, leaked margin,
 or multiple unrelated questions fails. Fixtures and structural checks do not prove

@@ -98,6 +98,7 @@ For service duties, personal topics and contact restrictions, use [follow-up pri
 - Brokers, channel matching and dual counterparty roles: [broker-and-counterparty.md](references/broker-and-counterparty.md)
 - Tax, payment terms, invoicing, freight and quote precision: [commercial-terms.md](references/commercial-terms.md)
 - Voice-to-text, fragmented messages, typos and read-but-silent: [messaging-noise.md](references/messaging-noise.md)
+- First contact, cold outreach, being called an ad and referrals: [first-contact.md](references/first-contact.md)
 - Actual feedback, relationship changes and deal review: [coaching-loop.md](references/coaching-loop.md)
 - Understanding, follow-through, trust repair and boundaries: [ethics-and-trust.md](references/ethics-and-trust.md)
 - Evaluation labels: [decision-vocabulary.md](references/decision-vocabulary.md)

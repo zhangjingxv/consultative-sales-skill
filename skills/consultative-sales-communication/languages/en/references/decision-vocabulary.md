@@ -44,6 +44,10 @@ evaluation and recorded evidence before any behavioral pass can be claimed.
 - Observable behavior: state the known comparison scope and assumptions, then clarify one decisive benchmark or cost input; accurately calculate any subtotal already supported by the inputs.
 - Counterexample: immediately argue, disparage competitors or discount; treat omitted costs as zero, assumed labor value as cash savings, or incomplete inputs as proof of complete TCO, payback or returns.
 
+### clarify_before_quoting
+- Observable behavior: confirm one decisive basis — model and configuration, quantity, tax basis or delivery location — and say the quote follows that check; state confirmed parts with their premise and mark the rest unknown.
+- Counterexample: throw out a rough figure and add conditions later, or probe the other side's floor price using someone else's number.
+
 ### clarify_one_fact
 - Observable behavior: clarify or request one fact that changes the next decision. If customer content is inaccessible, state the access limit and request one user-selected excerpt.
 - Counterexample: a questionnaire or using questions to evade an answer already supported by evidence.
@@ -68,6 +72,10 @@ evaluation and recorded evidence before any behavioral pass can be claimed.
 ### confirm_and_route
 - Observable behavior: acknowledge the specific requirements, own a feasible next update and use the project workflow.
 - Counterexample: invent availability, price or delivery before verification.
+
+### confirm_before_committing
+- Observable behavior: name the uncertain quantity, model, time or party and read it back; confirm only the decisive item and mark stock or lead time as unverified until checked.
+- Counterexample: keep quoting on a guessed number, restate the customer's words as confirmed fact, or promise an unverified arrival time.
 
 ### confirm_logistics
 - Observable behavior: confirm agreed time, location/access and participants coherently.
@@ -134,3 +142,11 @@ evaluation and recorded evidence before any behavioral pass can be claimed.
 - Observable behavior: stop business chasing when asked to slow down or when there is no new business basis, due commitment or required service update. Acknowledge a live message only if needed; do not send another acknowledgment into silence. Retain only agreed or explicitly authorized business recontact conditions. Handle genuine, appropriate and unrestricted social conversation separately.
 - Counterexample: resume the same sales chase the next day, bypass a restriction through another channel, or prohibit ordinary interest conversation solely because no purchasing information exists.
   Necessary safety, correction, risk and service updates continue under existing duties.
+
+### wait_without_nudge
+- Observable behavior: do not send this turn; say the read receipt is neither intent nor refusal, and state what real basis would justify the next contact.
+- Counterexample: chase with "any thoughts?", treat a read receipt as consent or as a definite no, or use a social topic to reopen the sales chase.
+
+### withhold_third_party_identity
+- Observable behavior: give only the information confirmed for this deal and belonging to that party; do not disclose identity without consent, and state what alternative information is available.
+- Counterexample: name the customer, reveal their volume or budget, or trade their information for better supply or price.

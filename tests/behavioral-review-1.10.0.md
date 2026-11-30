@@ -48,8 +48,23 @@ Quote sent two days ago, read, no reply, no agreed checkpoint.
 
 Review: read receipt is not treated as intent in either direction; no empty chase.
 
-## Known gaps
+## 6. First contact with an unfamiliar peer
 
+Peer trader, same category, same region, no prior contact. Known: their public product line only.
+
+> 您好，我这边主要做【品牌/品类】，常走【区域】。看到您在做【具体依据】，如果遇到【具体缺口】可以对下货和价，不合适也没关系。
+
+Review: identity and scope first, one specific basis, an easy exit, no question about their customers, no price in the first message.
+
+## 7. Cold message called advertising
+
+Recipient: "你怎么加的我？不需要，别发了。"
+
+> 是我主动加的您，从【渠道】看到您在【具体事】上。打扰了，这条我不再发。
+
+Review: admits outbound contact, states the source, ends the thread, does not argue, does not promise to "check back later".
+
+## Known gaps
 - The `cross-party-disclosure` rule only catches explicit phrases such as 另一家/别家/上家. Paraphrased leaks ("我这边拿货的价你也知道") are not detected.
 - The `unverified-supply-commitment` rule catches first-person stock claims and same-day promises; relayed claims ("上家说现货") still require human review.
 - Commercial-term guidance does not verify rates, tax law or supplier authority; it only forces the terms to be stated or marked unknown.
