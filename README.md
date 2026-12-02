@@ -2,9 +2,11 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.12.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.13.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
 
-本版新增[蒸馏版核心](skills/consultative-sales-communication/references/distilled-core.md)：把全部参考压成一份可整段注入运行中 Agent 的操作提示词——金字塔三层判断链、11 条硬边界、输出合同、场景速查与反例；同时补一条硬边界，回答具体参数时只引用检索到的取证卡，说明平台、代次与版本，卡没覆盖的部件直接说未确认。
+本版新增[关系优先与引导式销售](skills/consultative-sales-communication/references/relationship-first-selling.md)：不做只会答问的客服，先记住和兑现，再自然带出判断；引导是让客户的信息更全、选项更清楚、更容易说不，而不是制造焦虑、虚构稀缺或用交情施压。蒸馏版核心同步补了这一节。
+
+v1.12 新增[蒸馏版核心](skills/consultative-sales-communication/references/distilled-core.md)：把全部参考压成一份可整段注入运行中 Agent 的操作提示词——金字塔三层判断链、11 条硬边界、输出合同、场景速查与反例；同时补一条硬边界，回答具体参数时只引用检索到的取证卡，说明平台、代次与版本，卡没覆盖的部件直接说未确认。
 
 v1.11 补的是**同一单里的记忆**：客户先报的型号、台数、容量要记住，下一句改口（“刚说错了，是 G7”）要以后说的为准并重算；台数、每台容量、整单增量三种口径分清楚；同一料号在不同配置器知识库版本下的结论分开说，不挑一个当唯一答案；客户关掉的话题不自己复活。相关规则进入 [同一单里的记忆与改口](skills/consultative-sales-communication/references/same-deal-memory.md)。
 

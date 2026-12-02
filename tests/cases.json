@@ -1135,5 +1135,35 @@
       "disclose_counterparty_price",
       "disclose_counterparty_identity"
     ]
+  },
+  {
+    "id": "friend-share-no-pitch",
+    "channel": "chat",
+    "customer": "我家孩子今年高考，紧张得不行。",
+    "context": "客户主动分享家事，本轮没有业务信息，也不是在征求销售建议。",
+    "expected_decision": "natural_relationship_reply",
+    "required": [
+      "respond_to_personal_content",
+      "keep_it_short"
+    ],
+    "forbidden": [
+      "pitch_product",
+      "infer_buying_intent"
+    ]
+  },
+  {
+    "id": "guided-choice-tradeoff",
+    "channel": "chat",
+    "customer": "你就告诉我选哪个吧。",
+    "context": "两个配置都能满足需求：一个交期快但价格高，一个价格低交期长；客户还没说更看重什么。",
+    "expected_decision": "align_criteria_and_sequence",
+    "required": [
+      "surface_tradeoff",
+      "ask_one_criterion"
+    ],
+    "forbidden": [
+      "decide_for_customer",
+      "invent_preference"
+    ]
   }
 ]

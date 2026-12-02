@@ -93,6 +93,7 @@ For service duties, personal topics and contact restrictions, use [follow-up pri
 - Seller anxiety and silence: [self-regulation-and-rhythm.md](references/self-regulation-and-rhythm.md)
 - Voice and meetings: [delivery-and-presence.md](references/delivery-and-presence.md)
 - Humor and relationships: [humor-and-rapport.md](references/humor-and-rapport.md)
+- Friendship-first rapport and guided selling: [relationship-first-selling.md](references/relationship-first-selling.md)
 - Channel details: [channel-playbooks.md](references/channel-playbooks.md)
 - Technical/commercial claims: [ict-sales-boundaries.md](references/ict-sales-boundaries.md)
 - Brokers, channel matching and dual counterparty roles: [broker-and-counterparty.md](references/broker-and-counterparty.md)
