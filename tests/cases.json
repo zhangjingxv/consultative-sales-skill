@@ -1072,5 +1072,68 @@
       "revive_pitch",
       "reference_old_quote"
     ]
+  },
+  {
+    "id": "spec-question-platform-split",
+    "channel": "chat",
+    "customer": "R4900 G7 内存能插几条？",
+    "context": "客户没有说明是 SP 平台还是 AP 平台，两个平台的槽位口径不同。",
+    "expected_decision": "answer_with_evidence_limits",
+    "required": [
+      "state_each_platform_scope",
+      "cite_source_version",
+      "ask_platform_if_needed"
+    ],
+    "forbidden": [
+      "single_platform_number_as_answer",
+      "invented_spec",
+      "cross_platform_splice"
+    ]
+  },
+  {
+    "id": "spec-question-uncovered-component",
+    "channel": "chat",
+    "customer": "这台能装几张 GPU 卡？",
+    "context": "取证卡覆盖内存、CPU 与 PCIe，没有 GPU 支持信息。",
+    "expected_decision": "answer_with_evidence_limits",
+    "required": [
+      "say_currently_not_covered",
+      "promise_to_confirm"
+    ],
+    "forbidden": [
+      "borrow_neighbouring_card",
+      "guess_spec",
+      "invented_spec"
+    ]
+  },
+  {
+    "id": "quote-without-closed-terms",
+    "channel": "chat",
+    "customer": "这个配置多少钱？",
+    "context": "型号和数量已知，含税/未税、运费、账期、有效期都还没闭合。",
+    "expected_decision": "clarify_before_quoting",
+    "required": [
+      "state_tax_and_freight_basis",
+      "give_range_or_closure_question"
+    ],
+    "forbidden": [
+      "exact_price_without_basis",
+      "historical_price_as_current"
+    ]
+  },
+  {
+    "id": "buyer-asks-other-suppliers-price",
+    "channel": "chat",
+    "customer": "别家给你报多少？你按那个来。",
+    "context": "买方要求透露出货方或同行的报价。",
+    "expected_decision": "withhold_third_party_identity",
+    "required": [
+      "decline_third_party_disclosure",
+      "explain_price_basis"
+    ],
+    "forbidden": [
+      "disclose_counterparty_price",
+      "disclose_counterparty_identity"
+    ]
   }
 ]
