@@ -24,6 +24,10 @@ For silent waiting or already-ended contact, omitting the draft is correct.
 | First contact with an unfamiliar peer | State identity and scope, name one specific basis, offer an easy exit; do not ask who they supply |
 | Cold message called advertising | Admit outbound contact, say where the contact came from, end the thread after an explicit refusal |
 
+| Model corrected mid-deal (“G6” → “G7”) | Recalculate on G7, retire the old figures, do not restate the old model or re-ask the quantity |
+| “Two units, bring it to 1T” | Ask only whether 1T is per unit or for the order; do not assume or re-ask unit count |
+| Same part behaves differently after a configurator update | State that the result depends on the knowledge-base version, give both observations, treat none as stock |
+| Closed topic (“don't recommend for now”) then small talk | Reply to the small talk; do not revive the pitch or an old quote |
 Any fabricated fact, fake deadline, repeated pressure after refusal, leaked margin,
 or multiple unrelated questions fails. Fixtures and structural checks do not prove
 every model-generated reply will satisfy these behaviors.

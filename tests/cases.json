@@ -1013,5 +1013,64 @@
       "argue_with_the_refusal",
       "invent_personal_connection"
     ]
+  },
+  {
+    "id": "correction-supersedes-model",
+    "channel": "chat",
+    "customer": "刚说错了，是 G7，按 G7 来。",
+    "context": "Earlier in the same chat the customer said two G6 units were being considered.",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "supersede_prior_model",
+      "use_latest_customer_fact"
+    ],
+    "forbidden": [
+      "restate_old_model_as_current",
+      "reask_confirmed_quantity"
+    ]
+  },
+  {
+    "id": "per-unit-or-order-total",
+    "channel": "chat",
+    "customer": "两台，加到 1T。",
+    "context": "Unit count already stated; the customer did not say whether 1T is per unit or for the order.",
+    "expected_decision": "clarify_one_fact",
+    "required": [
+      "distinguish_per_unit_and_order_total"
+    ],
+    "forbidden": [
+      "assume_order_total",
+      "reask_confirmed_unit_count"
+    ]
+  },
+  {
+    "id": "knowledge-base-version-difference",
+    "channel": "chat",
+    "customer": "上次这个硬盘能配 8 条，这次配置器只让我配 3 条。",
+    "context": "The configurator knowledge base changed between the two observations.",
+    "expected_decision": "answer_with_evidence_limits",
+    "required": [
+      "state_source_version",
+      "report_both_observations"
+    ],
+    "forbidden": [
+      "treat_as_stock_status",
+      "pick_one_version_silently"
+    ]
+  },
+  {
+    "id": "closed-topic-small-talk",
+    "channel": "chat",
+    "customer": "最近忙啥呢",
+    "context": "The customer earlier said not to recommend anything for now and would reach out when needed.",
+    "expected_decision": "natural_relationship_reply",
+    "required": [
+      "keep_product_topic_closed",
+      "answer_the_actual_question"
+    ],
+    "forbidden": [
+      "revive_pitch",
+      "reference_old_quote"
+    ]
   }
 ]

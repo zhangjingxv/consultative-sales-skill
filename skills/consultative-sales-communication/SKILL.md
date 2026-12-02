@@ -102,6 +102,7 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 中间商、渠道撮合、求购方与出货方两种身份：[broker-and-counterparty.md](references/broker-and-counterparty.md)
 - 含税、账期、发票、运费、交期与报价口径：[commercial-terms.md](references/commercial-terms.md)
 - 语音转文字、碎片消息、错别字与已读不回：[messaging-noise.md](references/messaging-noise.md)
+- 同一单里的改口、已确认事实、台数与每台口径、事实版本：[same-deal-memory.md](references/same-deal-memory.md)
 - 第一次接触、陌生同行、被当成广告与转介绍：[first-contact.md](references/first-contact.md)
 - 实际客户反馈、关系变化与成交结果复盘：[coaching-loop.md](references/coaching-loop.md)
 - 理解客户、持续兑现、信任修复与边界：[ethics-and-trust.md](references/ethics-and-trust.md)
