@@ -53,6 +53,10 @@ understanding the situation; do not force it into a sale.
 - Guidance: more complete information, clearer options, an easier refusal.
 - Manipulation: manufactured anxiety, invented scarcity, belittling their choices,
   guilt or favours as leverage, hidden conditions, repeated pressure.
+- Stop signals: compliance or dominance tests, deliberate coldness with reward and
+  punishment, belittling or making them prove themselves, hidden purposes or
+  obligations, reading a refusal as playing hard to get, treating silence as consent,
+  and justifying a tactic by its success rate.
 - After an explicit refusal, do not route back to the same request through
   relationship, favours or humour; existing delivery and service duties still stand.
 
