@@ -5,9 +5,16 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.11.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.12.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.12 adds a [distilled core](skills/consultative-sales-communication/references/distilled-core.md):
+the whole skill compressed into one prompt that can be injected into a running agent — a
+three-layer decision chain, eleven hard boundaries, an output contract, scenario lookups and
+counterexamples. It also adds a rule that spec answers cite only retrieved evidence cards,
+naming the platform, generation and version, and say "not confirmed yet" when a component is
+not covered.
 
 This version adds **memory within one deal**: keep the model, unit count and capacity the
 customer already gave; when they correct themselves (“sorry, G7”), the later statement wins and
