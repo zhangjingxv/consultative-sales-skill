@@ -5,11 +5,13 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.12.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.13.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
-v1.12 adds a [distilled core](skills/consultative-sales-communication/references/distilled-core.md):
+v1.13 adds [friendship-first rapport and guided selling](skills/consultative-sales-communication/languages/en/references/relationship-first-selling.md): be a partner rather than a help desk, remember and deliver before guiding, and keep guidance on the side of fuller information and easier refusal, never manufactured urgency or favours. The distilled core carries the same section.
+
+v1.12 added a [distilled core](skills/consultative-sales-communication/references/distilled-core.md):
 the whole skill compressed into one prompt that can be injected into a running agent — a
 three-layer decision chain, eleven hard boundaries, an output contract, scenario lookups and
 counterexamples. It also adds a rule that spec answers cite only retrieved evidence cards,

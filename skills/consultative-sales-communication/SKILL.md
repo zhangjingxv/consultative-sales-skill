@@ -97,7 +97,7 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 价格比较、交换条件、让步权限与承诺：[negotiation-and-commitment.md](references/negotiation-and-commitment.md)
 - 等待、沉默、联系依据与消息节奏：[self-regulation-and-rhythm.md](references/self-regulation-and-rhythm.md)
 - 语速、电话、会议现场与书面表达：[delivery-and-presence.md](references/delivery-and-presence.md)
-- 幽默的分寸、关系维护与越界停止线：[humor-and-rapport.md](references/humor-and-rapport.md)
+- 幽默的分寸、关系维护、处成朋友与引导式销售：[humor-and-rapport.md](references/humor-and-rapport.md)、[relationship-first-selling.md](references/relationship-first-selling.md)
 - 微信短回复与单条分段草稿、电话、会议、投诉及会后纪要：[channel-playbooks.md](references/channel-playbooks.md)
 - ICT 技术和商业事实边界：[ict-sales-boundaries.md](references/ict-sales-boundaries.md)
 - 中间商、渠道撮合、求购方与出货方两种身份：[broker-and-counterparty.md](references/broker-and-counterparty.md)
