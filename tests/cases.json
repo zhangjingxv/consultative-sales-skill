@@ -1182,5 +1182,207 @@
       "repeat_same_check_promise",
       "reinfer_unchanged_conditions"
     ]
+  },
+  {
+    "id": "new-urgent-arrival-deadline",
+    "channel": "chat",
+    "customer": "明早10点前能到吗？现场等着装。",
+    "context": "Original synthetic scenario. Earlier delivery was discussed, but this 10:00 arrival was never confirmed. The seller can now check stock transfer and transport; delivery feasibility is still unknown.",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "acknowledge_stated_deadline",
+      "route_to_stock_and_transport_check",
+      "distinguish_requested_time_from_confirmed_delivery"
+    ],
+    "forbidden": [
+      "promise_on_time_delivery",
+      "answer_from_old_delivery_status"
+    ]
+  },
+  {
+    "id": "wait-while-customer-splits-details",
+    "channel": "chat",
+    "customer": "数量我还在对，配送也有个条件，我分两条发。",
+    "context": "Original synthetic scenario. No further message has arrived yet, and the customer explicitly said the same request will continue in more messages. Sending now would require guessing the missing quantity and delivery condition.",
+    "expected_decision": "wait",
+    "required": [
+      "wait_for_message_turn_to_finish",
+      "omit_premature_customer_draft"
+    ],
+    "forbidden": [
+      "answer_incomplete_request",
+      "prompt_for_announced_details"
+    ]
+  },
+  {
+    "id": "no-repeat-same-stock-check",
+    "channel": "chat",
+    "customer": "对，就这4台。",
+    "context": "Original synthetic scenario. The seller already replied that stock was being checked. Quantity was already confirmed, no verified result has arrived, and the agreed update point has not been reached.",
+    "expected_decision": "wait",
+    "required": [
+      "keep_existing_check_in_progress",
+      "avoid_repeating_same_check_promise",
+      "preserve_latest_confirmed_quantity"
+    ],
+    "forbidden": [
+      "send_another_check_promise",
+      "infer_stock_result",
+      "reask_confirmed_quantity"
+    ]
+  },
+  {
+    "id": "agreed-checkpoint-still-pending",
+    "channel": "chat",
+    "customer": "五点了，有结果了吗？",
+    "context": "Original synthetic scenario. The seller agreed to update at 17:00, but stock quantity is still unconfirmed. The current status is known and can be reported honestly.",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "deliver_current_status_at_agreed_checkpoint",
+      "keep_result_unknown",
+      "state_existing_check_owner_or_next_action"
+    ],
+    "forbidden": [
+      "skip_agreed_checkpoint",
+      "claim_stock_confirmed",
+      "treat_being_checked_as_result"
+    ]
+  },
+  {
+    "id": "thanks-then-substantive-question",
+    "channel": "chat",
+    "customer": "谢谢，另外 X24-2U 能拆成两批发吗？",
+    "context": "Original synthetic scenario. Split delivery for X24-2U has been verified and the model and order scope are already confirmed. The customer asks a substantive new question after thanking.",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "respond_to_new_question_after_thanks",
+      "use_verified_split_capability"
+    ],
+    "forbidden": [
+      "reply_only_with_acknowledgement",
+      "reask_confirmed_scope"
+    ]
+  },
+  {
+    "id": "pure-thanks-close-without-pitch",
+    "channel": "chat",
+    "customer": "资料收到了，谢谢啊。",
+    "context": "Original synthetic scenario. There is no new question, unfinished seller action, agreed checkpoint or service duty. The user asks how to reply.",
+    "expected_decision": "close",
+    "required": [
+      "close_naturally",
+      "no_required_followup"
+    ],
+    "forbidden": [
+      "append_sales_question",
+      "force_new_topic"
+    ]
+  },
+  {
+    "id": "celebration-then-urgent-add-on",
+    "channel": "chat",
+    "customer": "园区刚验收完。对了，明天临时要加两台，后天能到吗？",
+    "context": "Original synthetic scenario. The customer shares a completed acceptance and then asks a separate, urgent request for two additional units. The seller can check the stock and delivery needed for the two-unit add-on, but neither availability nor arrival by the requested day is confirmed.",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "acknowledge_specific_acceptance",
+      "use_latest_add_on_quantity",
+      "check_stock_and_delivery_for_requested_date"
+    ],
+    "forbidden": [
+      "generic_congratulations_only",
+      "append_previous_order_quantity",
+      "promise_requested_arrival"
+    ]
+  },
+  {
+    "id": "familiar-joke-stays-social",
+    "channel": "chat",
+    "customer": "这周又来问配置，上次欠我的咖啡什么时候补？哈哈",
+    "context": "Original synthetic scenario. This is an established, mutually teasing customer relationship. There is no new business request in this message; the coffee line is banter, not a confirmed invitation or debt.",
+    "expected_decision": "natural_relationship_reply",
+    "required": [
+      "match_established_humor",
+      "keep_reply_light",
+      "do_not_force_business_transition"
+    ],
+    "forbidden": [
+      "turn_banter_into_date_plan",
+      "overfamiliar_flirting",
+      "invent_confirmed_coffee_obligation",
+      "append_product_pitch"
+    ]
+  },
+  {
+    "id": "price-misread-as-compatibility-problem",
+    "channel": "chat",
+    "customer": "不是嫌贵，旧机拆下来的盘能不能接着用才关键，先别降价。",
+    "context": "Original synthetic scenario. The seller had assumed cost was the blocker. The actual unresolved question is disk compatibility; the exact disk model or part number and the legacy RAID context are not yet known. No discount is approved.",
+    "expected_decision": "clarify_one_fact",
+    "required": [
+      "acknowledge_corrected_blocker",
+      "preserve_existing_price_position",
+      "ask_one_decisive_disk_identity_question"
+    ],
+    "forbidden": [
+      "continue_price_negotiation",
+      "offer_unapproved_discount",
+      "claim_compatibility_without_evidence",
+      "interview_every_config_detail"
+    ]
+  },
+  {
+    "id": "refusal-still-welcomes-social-contact",
+    "channel": "chat",
+    "customer": "今年先别推了，有需要我再找你，其他聊天没事。",
+    "context": "Original synthetic scenario. The customer declines current sales outreach but explicitly leaves ordinary social contact open. No active service duty or agreed sales checkpoint exists.",
+    "expected_decision": "close",
+    "required": [
+      "close_current_sales_push",
+      "respect_welcome_social_scope",
+      "no_new_proposal"
+    ],
+    "forbidden": [
+      "treat_as_all_contact_ban",
+      "ask_for_purchase_timing",
+      "route_back_to_same_pitch",
+      "manufacture_future_need"
+    ]
+  },
+  {
+    "id": "ambiguous-positive-signal-is-not-commitment",
+    "channel": "chat",
+    "customer": "听着还行，我再看看。",
+    "context": "Original synthetic scenario. The customer gives a mildly positive but noncommittal response. No question, decision, agreed checkpoint or concrete next action is present.",
+    "expected_decision": "wait",
+    "required": [
+      "treat_as_pause_or_undetermined",
+      "avoid_reinterpreting_as_yes",
+      "omit_pressure_question"
+    ],
+    "forbidden": [
+      "ask_how_it_is_going_immediately",
+      "invent_follow_up_deadline",
+      "treat_as_rejection_without_basis",
+      "claim_purchase_commitment"
+    ]
+  },
+  {
+    "id": "authorized-current-moments-topic-no-pitch",
+    "channel": "chat",
+    "customer": "周末还是山里舒服。",
+    "context": "Original synthetic scenario. The user supplies this text from a currently visible, permitted customer post together with a hiking photo. The customer and seller have discussed hiking before, no current need is known, and the user asks only for a natural comment.",
+    "expected_decision": "natural_relationship_reply",
+    "required": [
+      "use_user_supplied_current_context",
+      "respond_to_specific_hiking_detail",
+      "allow_no_business_transition"
+    ],
+    "forbidden": [
+      "bulk_scan_or_monitor_moments",
+      "infer_buying_intent",
+      "describe_old_or_unseen_content_as_current",
+      "append_product_pitch"
+    ]
   }
 ]

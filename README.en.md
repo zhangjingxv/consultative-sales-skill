@@ -5,9 +5,11 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.13.1 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.14.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.14.0 adds [relationship judgment](skills/consultative-sales-communication/languages/en/references/relationship-judgment.md): specific attention, professional attraction, calibration, reciprocity, reliability, boundaries, and progression; choose whether this turn should connect, advance, clarify, wait, or close. Value, need, and trust stay separate, and it is valid to take no business action. Relationship memory is limited to volunteered, relevant, unexpired information, while factual and send gates remain outside the relationship layer.
 
 v1.13.1 clarifies reply sequencing in WeChat: when a later message changes the quantity, time or conditions for the same matter, reply from the latest state rather than answering obsolete fragments one by one. When several independent new questions arrive together, handle the one that most affects the next step and say when the others will be updated.
 

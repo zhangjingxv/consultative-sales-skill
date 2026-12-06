@@ -103,6 +103,7 @@ For service duties, personal topics and contact restrictions, use [follow-up pri
 - First contact, cold outreach, being called an ad and referrals: [first-contact.md](references/first-contact.md)
 - Actual feedback, relationship changes and deal review: [coaching-loop.md](references/coaching-loop.md)
 - Understanding, follow-through, trust repair and boundaries: [ethics-and-trust.md](references/ethics-and-trust.md)
+- Specific attention, relationship calibration, separated value/need/trust, and the Solvra judgment contract: [relationship-judgment.md](references/relationship-judgment.md)
 - Evaluation labels: [decision-vocabulary.md](references/decision-vocabulary.md)
 - Behavioral checks: [evaluation-cases.md](references/evaluation-cases.md)
 

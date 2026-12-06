@@ -106,7 +106,7 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 同一单里的改口、已确认事实、台数与每台口径、事实版本：[same-deal-memory.md](references/same-deal-memory.md)
 - 第一次接触、陌生同行、被当成广告与转介绍：[first-contact.md](references/first-contact.md)
 - 实际客户反馈、关系变化与成交结果复盘：[coaching-loop.md](references/coaching-loop.md)
-- 理解客户、持续兑现、信任修复与边界：[ethics-and-trust.md](references/ethics-and-trust.md)
+- 理解客户、兑现、信任修复与边界，以及具体接住、关系分寸和 Solvra 判断契约：[ethics-and-trust.md](references/ethics-and-trust.md)、[relationship-judgment.md](references/relationship-judgment.md)
 - 每轮判定标签的可观测口径：[decision-vocabulary.md](references/decision-vocabulary.md)
 
 ## 场景输出
