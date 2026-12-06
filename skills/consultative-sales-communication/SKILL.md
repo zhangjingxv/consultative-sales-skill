@@ -137,4 +137,4 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 是否能更短、更具体、更像真人说话？
 - 客户能否轻松拒绝、改期或提供真实信息？
 
-用户提供拟发送文案、批量话术或高风险商业表达时，可运行 `python scripts/message_lint.py --file /path/to/customer-message.txt`（中英文及混排，也可从标准输入读取）；输出规则及命中位置。无命中只表示没有检测到这些线索，不代表事实或发送许可已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。
+用户提供拟发送文案、批量话术或高风险商业表达时，可运行 `python scripts/message_lint.py --file /path/to/customer-message.txt`（中英文及混排，也可从标准输入读取）；输出规则及命中位置。接入 Solvra 等运行中 Agent 时，可先按 [relationship-judgment.md](references/relationship-judgment.md) 提供可观测状态并运行 `python scripts/response_contract.py`，形成 `draft / wait / review` 后再生成正文；固定静默秒数不等于客户已经说完。无命中或结构测试通过只表示约定状态一致，不代表事实、发送许可或真实销售效果已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。

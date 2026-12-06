@@ -26,6 +26,31 @@ connect, advance, clarify, wait, or close.
    mutual signals are present. Politeness, warmth, likes, or one long reply are not
    purchase intent.
 
+## Reconcile the current turn and accountability gates before choosing a mode
+
+Timing comes before wording. Run these gates in order; the gates preserve an old
+commitment without letting it swallow the current turn:
+
+1. **Completeness** — if the person announced more parts, or the caller has a reliable
+   signal that consecutive fragments still belong to one turn, wait and reconstruct the
+   complete request. A fixed silence window is only an upstream safeguard, not proof that
+   the person has finished.
+2. **Boundary and conflict** — explicit refusal ends the current sales push; a conflict in
+   identity, facts, scope, or authority goes to human review with no customer-ready draft.
+3. **Pending accountability** — keep tracking an existing stock, logistics, commercial, or
+   technical check, but only prevent repeating the promise for that same business item.
+   It does not suppress a relationship turn, social exchange, new business question, or
+   decisive clarification in the current message. Waiting requires both an accountable
+   role and a feedback time; if either is missing, review the handoff instead of emitting
+   “I’ll check”. A new check not yet disclosed to the customer needs a draft that names the
+   check and feedback point. When the customer asks for status or the agreed checkpoint
+   arrives, report the known current state without presenting it as a result. Preserve the
+   old check's responsibility information, then answer the latest unrelated message.
+4. **Pure acknowledgement** — close naturally unless a substantive new issue or obligation
+   appears.
+5. **Relationship mode** — only after the gates pass, choose one mode from the latest
+   message.
+
 ## Choose one relationship mode per turn
 
 Use the latest message to select one internal mode. Do not expose labels to the customer.
@@ -48,6 +73,18 @@ Use the latest message to select one internal mode. Do not expose labels to the 
 
 One mode is primary. “Acknowledge the personal detail, then answer the business fact”
 is valid, but it still gets only one main next step.
+
+Each mode maps to one downstream action:
+
+| Relationship mode | Downstream action | Constraint |
+|---|---|---|
+| `business_progress` | `draft` | At most one authorized, executable next step |
+| `clarify_one_blocker` | `draft` | Ask only for the one fact that changes direction |
+| `relationship_connection` | `draft` | Address the specific disclosure; `allow_pitch=false` |
+| `social_only` | `draft` | Allow the topic to end; `allow_pitch=false` |
+| `acknowledgement_close` | `wait` | No draft by default; draft only when a reply was explicitly requested |
+| `wait_for_customer` | `wait` | Wait for more context or an existing check; do not repeat a promise |
+| `human_review` | `review` | Emit no customer-ready text; hand off to the account owner |
 
 ## Four-step judgement
 
@@ -98,19 +135,35 @@ longer matter.
 
 The relationship layer runs before model drafting; factual checks and send authority do
 not move. Callers provide the latest customer message, verified facts, deal scope,
-pending-reply state, and authorized relationship notes. The layer returns only an
-internal result:
+pending-reply state, whether more parts are expected, the accountable handoff role and
+feedback time, whether that check has been disclosed, whether the customer asked for
+status, whether the agreed feedback point arrived, whether a later message supersedes the
+earlier request, and authorized relationship notes. The layer returns only an internal
+result:
 
 ```text
+timing: send_now | wait_for_more_parts | wait_for_dependency |
+        close_no_reply | human_review
+solvra_decision: draft | wait | review
 mode: business_progress | relationship_connection | social_only |
       acknowledgement_close | clarify_one_blocker | wait_for_customer | human_review
 anchor: one concrete fact or change in the latest message
-next_step: zero or one permitted entry point
+allow_customer_draft: true | false
+allow_pitch: true | false
+next_step_count: zero | one
+handoff_owner: inventory | logistics | commercial | technical | account_owner | null
+handoff_due: agreed feedback time or null
 facts_locked: model, quantity, price, tax, freight, and lead time remain evidence-bound
 relationship_note: used only when source, purpose, and expiry permit
 send_authority: unchanged
 ```
 
+`pending_dependency` requires both an accountable role and a feedback time. A new,
+undisclosed check gets a draft that acknowledges it. An already disclosed check with no
+new issue, result, or agreed checkpoint waits. A status question, reached checkpoint, or
+later message that supersedes the earlier request may get a draft that reports the known
+current state or answers the latest version without repeating the old promise. Missing,
+conflicting, or stale handoff state goes to `review` with `account_owner`.
 `relationship_connection` and `social_only` must not append an automatic pitch;
 `acknowledgement_close` normally asks nothing; `wait_for_customer` does not repeat a
 promise; `human_review` emits no customer-ready draft. No mode can override factual,

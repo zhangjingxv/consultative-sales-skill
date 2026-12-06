@@ -2,9 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.14.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.15.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
 
-v1.14.1 补齐 v1.14.0 的双语行为复核入口和英文评测用例；微信回复时机、关系判断、事实门禁与发送边界均沿用 v1.14.0，不新增客户承诺。
+v1.15.0 把“先判断时机，再决定内容”落成可执行契约：`draft / wait / review`、连续补充等待、纯致谢收束、关系交流不自动推销，以及库存／物流／商务／技术待核事项的责任角色和反馈时间。新催问先承接，已告知且无新进展时等待；对方问进度、约定反馈点已到或后来消息改变请求时可如实更新，但不重复旧承诺。待核缺责任人或时间时强制人工复核。新增虚构行为复核与状态机测试；事实门禁、发送授权和单一包双语方式不变。
 
 v1.14.0 新增[关系判断](skills/consultative-sales-communication/references/relationship-judgment.md)：用具体注意、专业吸引、分寸、互惠、兑现、边界和渐进七项可观察能力，先判断这一轮该连接、推进、澄清、等待还是收住；把价值、需求、信任分开，并允许没有购买动作或自然结束。关系记忆只使用对方主动提供、用途相关且仍在时效内的信息；Solvra 等调用方只拿内部分支结果，事实门禁和发送授权保持不变。
 
@@ -140,7 +140,7 @@ skills/consultative-sales-communication/
   references/               中文参考资料
   languages/en/guide.md      包内英文指南
   languages/en/references/   英文参考资料
-  scripts/                  文案风险检查工具
+  scripts/                  文案风险检查与回复契约工具
 README.md                   中文说明
 README.en.md                English documentation
 ```
@@ -159,10 +159,11 @@ python3 scripts/audit_public_tree.py
 python3 scripts/validate_skill.py
 python3 scripts/audit_case_vocabulary.py
 python3 -m unittest discover -s tests -v
+python3 skills/consultative-sales-communication/scripts/response_contract.py < tests/response-contract-example.json
 ```
 
-校验覆盖包结构、链接、双语规则与判定口径、安装迁移和文案风险检查。测试通过不证明所有模型回答正确或真实销售效果。
+校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮关系判断与回复时机的虚构案例复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)。历史行为抽查记录见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮时机与责任门的虚构案例复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)。关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

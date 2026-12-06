@@ -21,5 +21,7 @@ jobs:
         run: python3 scripts/validate_skill.py
       - name: Audit decision vocabulary
         run: python3 scripts/audit_case_vocabulary.py
+      - name: Validate response contract
+        run: python3 skills/consultative-sales-communication/scripts/response_contract.py < tests/response-contract-example.json
       - name: Run repository tests
         run: python3 -m unittest discover -s tests -v

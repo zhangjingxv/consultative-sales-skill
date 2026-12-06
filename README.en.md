@@ -5,13 +5,19 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.14.1 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.15.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
-v1.14.1 completes the bilingual behavioral-review link and English evaluation cases for
-v1.14.0. WeChat reply timing, relationship judgement, factual gates and send boundaries
-remain unchanged; this documentation release adds no customer commitment.
+v1.15.0 turns “judge timing before wording” into an executable contract: `draft / wait /
+review`, waiting for announced follow-up parts, closing pure acknowledgements, relationship
+turns without an automatic pitch, and accountable roles plus feedback times for pending
+inventory, logistics, commercial, or technical checks. A new request is acknowledged before
+the check is disclosed; an existing check waits without new progress, while a direct status
+question, reached checkpoint, or superseding message may receive an honest current update
+without repeating the old promise. A pending check without an owner or feedback time goes
+to human review. It adds synthetic behavioral review and state-machine tests; factual gates,
+send authority, and the single bilingual package remain unchanged.
 
 v1.14.0 adds [relationship judgment](skills/consultative-sales-communication/languages/en/references/relationship-judgment.md): specific attention, professional attraction, calibration, reciprocity, reliability, boundaries, and progression; choose whether this turn should connect, advance, clarify, wait, or close. Value, need, and trust stay separate, and it is valid to take no business action. Relationship memory is limited to volunteered, relevant, unexpired information, while factual and send gates remain outside the relationship layer.
 
@@ -210,6 +216,7 @@ stock, compatibility or authority online; review its findings in the conversatio
 ```text
 skills/consultative-sales-communication/  Installable skill package
   languages/en/                           English guide and references inside the same package
+  scripts/response_contract.py             Draft / wait / review contract
 README.md                                 Chinese documentation
 README.en.md                              English documentation
 tests/                                    Behavioral and structural cases
@@ -252,12 +259,14 @@ python3 scripts/audit_public_tree.py
 python3 scripts/validate_skill.py
 python3 scripts/audit_case_vocabulary.py
 python3 -m unittest discover -s tests -v
+python3 skills/consultative-sales-communication/scripts/response_contract.py < tests/response-contract-example.json
 ```
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.14.0 relationship-judgement and reply-timing scenarios are reviewed in the
-[v1.14.0 behavioral review](tests/behavioral-review-1.14.0.md).
+The v1.15.0 timing and accountability scenarios are reviewed in the
+[v1.15.0 behavioral review](tests/behavioral-review-1.15.0.md). The earlier relationship
+judgement review is in [v1.14.0](tests/behavioral-review-1.14.0.md).
 
 For v1.8.0, an independent agent's actual replies to six original synthetic requests, reviewed
 by the coordinating agent, are in the [v1.8.0 behavioral spot check](tests/behavioral-review-1.8.0.md).

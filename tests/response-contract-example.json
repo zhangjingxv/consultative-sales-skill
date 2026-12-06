@@ -1,0 +1,17 @@
+{
+  "state_conflict": false,
+  "customer_refused": false,
+  "more_parts_expected": false,
+  "optional_reply_requested": false,
+  "latest_request_supersedes": false,
+  "customer_asked_status": false,
+  "feedback_due_reached": false,
+  "turn_kind": "business",
+  "pending_dependency": {
+    "owner": "inventory",
+    "feedback_due": "2026-12-07 15:00",
+    "announced": true
+  },
+  "missing_decisive_fact": false,
+  "next_action_needed": false
+}

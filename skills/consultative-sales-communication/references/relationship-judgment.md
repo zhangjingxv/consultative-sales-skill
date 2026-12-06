@@ -12,7 +12,17 @@
 6. **边界**：拒绝、沉默、暂缓和“让我想想”都按字面处理。不能把拒绝解释成考验，不能用交情、玩笑或换渠道绕回同一请求。
 7. **渐进**：只有出现相互信号才加深关系或进入业务下一步。礼貌、热络、点赞和一次长回复都不等于采购意向。
 
-## 每轮先选一个关系模式
+## 先过当前轮勾稽与责任门，再选关系模式
+
+回复时机先于回复内容。按以下顺序检查；门禁不因客户换了话题而失忆，也不让旧待核吞掉当前轮：
+
+1. **完整性**：对方已预告还有补充，或上游明确识别到连续分条仍属同一轮时，先等待并合并理解。固定秒数只是上游保护，不足以证明对方已经说完。
+2. **边界与冲突**：明确拒绝结束当前销售推进；对象、事实、范围或授权冲突进入人工复核，不出可发送正文。
+3. **待核责任**：已有库存、物流、商务或技术事项继续被追踪，但只阻止同一业务事项上的重复承诺，不阻断当前轮的关系、社交、新业务问题或单一澄清。等待态必须同时有具体责任角色和反馈时间；缺一项就转人工，不用一句“我查一下”占位。尚未告知客户的新核查需先承接并说明谁查、何时反馈；对方直接问进度或约定反馈点已到时，如实给当前已知状态，不把它写成结果。旧核查与当前轮无关时保留责任信息，先正常回答最新一句。
+4. **纯致谢**：没有新问题或待办时自然收住；出现实质新问题则继续回应。
+5. **关系模式**：以上门禁通过后，再用客户最新原话选择下面的一个模式。
+
+## 每轮选一个关系模式
 
 在组织句子前，用最新一轮原话选择最合适的一个模式；不要向客户展示分类标签。
 
@@ -25,6 +35,18 @@
 - **人工复核**：对象、商机、商品范围、关键事实或授权互相冲突。停止自动生成可发送文本，交由经办人核对。
 
 一轮只选一个主要模式；可以“先接住关系细节，再处理业务事实”，但仍只保留一个主要下一步。
+
+模式与下游动作必须一一对应：
+
+| 关系模式 | 下游动作 | 约束 |
+|---|---|---|
+| `business_progress` | `draft` | 最多一个已授权、可执行的下一步 |
+| `clarify_one_blocker` | `draft` | 只问一个会改变方向的事实 |
+| `relationship_connection` | `draft` | 接住具体分享，`allow_pitch=false` |
+| `social_only` | `draft` | 可以让话题自然结束，`allow_pitch=false` |
+| `acknowledgement_close` | `wait` | 默认不出正文；只有明确需要回一句时才起草 |
+| `wait_for_customer` | `wait` | 等补充或已有核查结果，不重复承诺 |
+| `human_review` | `review` | 不出客户可见正文，交给经办人 |
 
 ## 四步判断
 
@@ -53,19 +75,26 @@
 
 ## Solvra 对接契约
 
-关系判断层放在模型生成之前，事实门禁和发送授权保持原样。调用方提供最新客户原话、已知事实、商机范围、待回状态和经授权的关系备注；判断层只输出下列内部结果：
+关系判断层放在模型生成之前，事实门禁和发送授权保持原样。调用方提供最新客户原话、已知事实、商机范围、待回状态、是否还在补充、待核责任与反馈时间、是否尚未告知客户、对方是否在问进度、是否到约定反馈点、后来消息是否取代旧请求，以及经授权的关系备注；判断层只输出下列内部结果：
 
 ```text
+timing: send_now | wait_for_more_parts | wait_for_dependency |
+        close_no_reply | human_review
+solvra_decision: draft | wait | review
 mode: business_progress | relationship_connection | social_only |
       acknowledgement_close | clarify_one_blocker | wait_for_customer | human_review
 anchor: 客户刚说出的一个具体事实或变化
-next_step: 0 或 1 个允许执行的入口
+allow_customer_draft: true | false
+allow_pitch: true | false
+next_step_count: 0 | 1
+handoff_owner: inventory | logistics | commercial | technical | account_owner | null
+handoff_due: 约定反馈时间或 null
 facts_locked: 型号、数量、价格、税运、交期等必须以已验证事实为准
 relationship_note: 仅在来源、用途和时效均合规时使用
 send_authority: unchanged
 ```
 
-`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
+`pending_dependency` 必须有责任角色和反馈时间。尚未告知客户的新核查应先起草承接；已告知且没有新问题、新结果或约定节点时等待；对方问进度、反馈点已到或后来消息改变同一请求时允许报告当前真实状态或承接最新版本，但不重复旧承诺。责任人、反馈时间、状态事实或新旧请求关系冲突时，转 `account_owner` 复核。`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
 
 ## 验收口径
 

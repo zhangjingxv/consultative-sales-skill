@@ -100,6 +100,7 @@ class RepositoryTests(unittest.TestCase):
                 installed = skills_dir / SKILL.name
                 self.assertTrue((installed / "languages/en/guide.md").is_file())
                 self.assertTrue((installed / "languages/en/references/essential-methods.md").is_file())
+                self.assertTrue((installed / "scripts/response_contract.py").is_file())
                 self.assertEqual(list(installed.rglob("SKILL.md")), [installed / "SKILL.md"])
                 subprocess.run([*command, "--force"], check=True, capture_output=True, text=True)
                 self.assertEqual(len(list((Path(temp_dir) / "skill-backups").iterdir())), 1)
