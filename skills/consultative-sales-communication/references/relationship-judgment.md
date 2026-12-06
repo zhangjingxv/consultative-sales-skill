@@ -55,6 +55,8 @@
 3. **模式**：从上面的七项里选一个；关系好不自动等于有需求，有需求也不自动等于可以施压。
 4. **行动**：最多一个主要入口；没有真实依据时允许不提问、不推进、自然结束。
 
+理解本身也要闭环：`客户锚点 → 新增／修正理解 → 待验证假设 → 一个低负担验证动作 → 更新并复用`。客户纠正后覆盖旧假设；没有证据支持的理解只用于选择下一步验证，不能写成客户事实。
+
 ## 价值、需求、信任三者分开
 
 - **价值**是产品在明确条件下能解决什么，也包括不适用和限制。
@@ -83,18 +85,26 @@ timing: send_now | wait_for_more_parts | wait_for_dependency |
 solvra_decision: draft | wait | review
 mode: business_progress | relationship_connection | social_only |
       acknowledgement_close | clarify_one_blocker | wait_for_customer | human_review
-anchor: 客户刚说出的一个具体事实或变化
 allow_customer_draft: true | false
 allow_pitch: true | false
 next_step_count: 0 | 1
 handoff_owner: inventory | logistics | commercial | technical | account_owner | null
 handoff_due: 约定反馈时间或 null
-facts_locked: 型号、数量、价格、税运、交期等必须以已验证事实为准
-relationship_note: 仅在来源、用途和时效均合规时使用
+customer_understanding:
+  observed_customer_fact: 客户刚说出的一个具体事实或变化
+  relationship_signal: 可观察的关系信号或 null
+  value | need | trust:
+    status: evidence | hypothesis | unknown | conflict
+    statement: 理解内容
+    evidence_refs: 证据来源；status=evidence 时不可为空
+  unknowns: 仍待确认的事项
+  conflicts: 无法同时成立的观察；非空时转 review
+  next_relationship_action: 一个低负担验证或自然收束动作
+  memory_candidate: 关系记忆候选
 send_authority: unchanged
 ```
 
-`pending_dependency` 必须有责任角色和反馈时间。尚未告知客户的新核查应先起草承接；已告知且没有新问题、新结果或约定节点时等待；对方问进度、反馈点已到或后来消息改变同一请求时允许报告当前真实状态或承接最新版本，但不重复旧承诺。责任人、反馈时间、状态事实或新旧请求关系冲突时，转 `account_owner` 复核。`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
+`pending_dependency` 必须有责任角色和反馈时间。尚未告知客户的新核查应先起草承接；已告知且没有新问题、新结果或约定节点时等待；对方问进度、反馈点已到或后来消息改变同一请求时允许报告当前真实状态或承接最新版本，但不重复旧承诺。责任人、反馈时间、状态事实或新旧请求关系冲突时，转 `account_owner` 复核；客户拒绝或仍在补充时也不能丢掉合法旧待核信息。`memory_candidate` 必须保留 `statement / source_ref / observed_on / use_scope / valid_until / visibility`，并由调用方在当前日期、用途、范围和可见性均通过后显式传入 `reuse_allowed=true`。字段齐全但未放行时状态只能是 `metadata_complete`，不得声称“记得”；字段不全时只能是 `pending_confirmation`。`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
 
 ## 验收口径
 

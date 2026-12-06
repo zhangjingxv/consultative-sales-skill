@@ -16,6 +16,10 @@ Assess the three separately without trust scores or purchase probabilities. A re
 without a need allows ordinary contact, not a forced pitch. A real need with a poor product
 fit calls for honesty. Fit with unresolved concerns calls for understanding and validation.
 Confirmed necessary conditions and willingness to buy call for a concrete purchasing step.
+Keep customer understanding in a testable loop: `customer anchor → new or corrected
+understanding → remaining hypothesis → one low-burden verification action → update and
+reuse`. A correction replaces the old hypothesis; likes, warmth, and social posts are not
+trust scores or purchase probabilities.
 Match the turn to natural contact, deal progress or draft editing.
 Social conversation can end with genuine interest; it need not lead to a pitch or question.
 Preserve intent and voice when editing. Use training only when the user explicitly requests it.

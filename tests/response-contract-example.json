@@ -13,5 +13,35 @@
     "announced": true
   },
   "missing_decisive_fact": false,
-  "next_action_needed": false
+  "next_action_needed": false,
+  "customer_understanding": {
+    "observed_customer_fact": "客户询问现有库存的反馈时间",
+    "relationship_signal": "客户主动追问此前约定事项",
+    "value": {
+      "status": "unknown",
+      "statement": ""
+    },
+    "need": {
+      "status": "evidence",
+      "statement": "客户需要库存核实结果",
+      "evidence_refs": ["customer_message:2026-12-07#inventory-status"]
+    },
+    "trust": {
+      "status": "evidence",
+      "statement": "此前已告知客户会核实库存",
+      "evidence_refs": ["outbound_message:2026-12-07#inventory-check"]
+    },
+    "unknowns": ["当前可售数量", "客户是否仍有同型号需求"],
+    "conflicts": [],
+    "next_relationship_action": "只报告已核实状态，不重复新的承诺",
+    "memory_candidate": {
+      "statement": "客户偏好按约定节点收到库存状态",
+      "source_ref": "customer_message:2026-12-07#inventory-status",
+      "observed_on": "2026-12-07",
+      "use_scope": "同一商机的后续库存更新",
+      "valid_until": "2026-12-31",
+      "visibility": "internal_relationship_note",
+      "reuse_allowed": true
+    }
+  }
 }

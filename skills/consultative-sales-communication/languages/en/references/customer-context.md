@@ -20,6 +20,19 @@ Visibility is not permission to publish. Keep real screenshots, names, verbatim 
 records out of the public skill and tests; do not re-upload them to a separate model service by default.
 Stay within the specified customer and scope rather than scanning friends or starting ongoing monitoring.
 
+## Keep understanding testable, updatable, and reusable
+
+Do not stop at a vague sense that you understand the customer. Update understanding through one loop:
+
+`customer anchor → new or corrected understanding → remaining hypothesis → one low-burden verification action → update and reuse after the response`
+
+- Use one concrete fact or change in the latest customer message as the anchor, not an old profile.
+- Keep only explicit statements, observed actions, or verified material as understanding; mark inference as a hypothesis.
+- Verify with one low-burden action: confirm one sentence, observe one real choice, or ask the single question most likely to change the judgment. A question is not mandatory every turn.
+- When the customer corrects you, the new understanding replaces the old hypothesis. Stop reusing facts that were withdrawn, expired, or are no longer relevant.
+- Reuse information only when source, date, purpose, expiry, and visibility all permit it. Likes, warmth, and social posts are not trust scores or purchase probabilities.
+- Do not manufacture a future need when there is none now. More accurate understanding, respected boundaries, and kept commitments are relationship progress in their own right.
+
 ## Choosing a topic
 
 1. Identify the concrete shared fact and whether it is recent and attributable to this person.

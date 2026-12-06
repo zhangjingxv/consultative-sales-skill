@@ -173,6 +173,233 @@ class ResponseContractTests(unittest.TestCase):
                 self.assertEqual(result["mode"], mode)
                 self.assertFalse(result["allow_pitch"])
 
+    def test_personal_detail_is_understood_without_becoming_a_buying_signal(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="relationship",
+                customer_understanding={
+                    "observed_customer_fact": "客户刚完成第一次半程马拉松",
+                    "relationship_signal": "客户主动分享个人成果",
+                    "next_relationship_action": "具体祝贺，询问可选的感受，不转产品",
+                },
+            )
+        )
+        understanding = result["customer_understanding"]
+        self.assertEqual(result["mode"], "relationship_connection")
+        self.assertFalse(result["allow_pitch"])
+        self.assertEqual(understanding["need"]["status"], "unknown")
+        self.assertEqual(understanding["value"]["status"], "unknown")
+        self.assertIn("半程马拉松", understanding["observed_customer_fact"])
+
+    def test_customer_correction_updates_need_without_reviving_the_old_assumption(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "observed_customer_fact": "客户纠正：价格不是重点，旧盘兼容性才是问题",
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户当前要解决旧盘兼容性",
+                        "evidence_refs": ["customer_message:2026-12-07#correction"],
+                    },
+                    "value": {
+                        "status": "hypothesis",
+                        "statement": "当前候选可能需要验证旧盘适配",
+                        "evidence_refs": ["customer_message:2026-12-07#correction"],
+                    },
+                }
+            )
+        )
+        understanding = result["customer_understanding"]
+        self.assertEqual(understanding["need"]["status"], "evidence")
+        self.assertEqual(understanding["value"]["status"], "hypothesis")
+        self.assertIn("旧盘兼容性", understanding["need"]["statement"])
+        self.assertNotIn("太贵", json.dumps(understanding, ensure_ascii=False))
+
+    def test_product_fit_does_not_imply_a_confirmed_need(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "value": {
+                        "status": "evidence",
+                        "statement": "产品满足已核实的一项技术要求",
+                        "evidence_refs": ["spec_card:2026-12-07#value-fit"],
+                    }
+                }
+            )
+        )
+        understanding = result["customer_understanding"]
+        self.assertEqual(understanding["value"]["status"], "evidence")
+        self.assertEqual(understanding["need"]["status"], "unknown")
+        self.assertEqual(result["next_step_count"], 0)
+        self.assertFalse(result["allow_pitch"])
+
+    def test_confirmed_need_with_value_mismatch_keeps_the_need_and_blocks_a_pitch(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要现有设备原槽位升级",
+                        "evidence_refs": ["customer_message:2026-12-07#need"],
+                    },
+                    "value": {
+                        "status": "evidence",
+                        "statement": "当前产品不支持该代际原槽位",
+                        "evidence_refs": ["spec_card:2026-12-07#incompatible"],
+                    },
+                    "next_relationship_action": "如实说明不匹配，再确认是否接受替代路径",
+                }
+            )
+        )
+        understanding = result["customer_understanding"]
+        self.assertEqual(understanding["need"]["status"], "evidence")
+        self.assertEqual(understanding["value"]["status"], "evidence")
+        self.assertIn("不支持", understanding["value"]["statement"])
+        self.assertFalse(result["allow_pitch"])
+
+    def test_complete_relationship_memory_can_be_recalled_without_false_familiarity(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "memory_candidate": {
+                        "statement": "客户主动提到周末参加摄影活动",
+                        "source_ref": "customer_message:2026-12-07#photo",
+                        "observed_on": "2026-12-07",
+                        "use_scope": "下一次相关闲聊时自然回忆",
+                        "valid_until": "2027-03-07",
+                        "visibility": "internal_relationship_note",
+                        "reuse_allowed": True,
+                    }
+                }
+            )
+        )
+        memory = result["customer_understanding"]["memory_candidate"]
+        self.assertEqual(memory["status"], "reusable")
+        self.assertEqual(memory["missing_fields"], [])
+        self.assertIn("never imply a shared experience", memory["recall_rule"])
+
+    def test_complete_memory_metadata_does_not_bypass_the_reuse_gate(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "memory_candidate": {
+                        "statement": "客户主动提到周末参加摄影活动",
+                        "source_ref": "customer_message:2026-12-07#photo",
+                        "observed_on": "2026-12-07",
+                        "use_scope": "下一次相关闲聊时自然回忆",
+                        "valid_until": "2020-01-01",
+                        "visibility": "internal_relationship_note",
+                    }
+                }
+            )
+        )
+        memory = result["customer_understanding"]["memory_candidate"]
+        self.assertEqual(memory["status"], "metadata_complete")
+        self.assertTrue(memory["metadata_complete"])
+        self.assertFalse(memory["reuse_allowed"])
+        self.assertIn("Do not claim prior memory", memory["recall_rule"])
+
+    def test_incomplete_relationship_memory_cannot_be_claimed_as_remembered(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "memory_candidate": {"statement": "客户喜欢摄影"}
+                }
+            )
+        )
+        memory = result["customer_understanding"]["memory_candidate"]
+        self.assertEqual(memory["status"], "pending_confirmation")
+        self.assertIn("source_ref", memory["missing_fields"])
+        self.assertIn("visibility", memory["missing_fields"])
+        self.assertIn("Do not claim prior memory", memory["recall_rule"])
+
+    def test_social_turn_can_end_naturally_without_a_sales_next_step(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="social",
+                customer_understanding={
+                    "observed_customer_fact": "客户分享周末天气不错",
+                    "next_relationship_action": "自然回应后结束，不追加问题",
+                },
+            )
+        )
+        self.assertEqual(result["mode"], "social_only")
+        self.assertEqual(result["next_step_count"], 0)
+        self.assertFalse(result["allow_pitch"])
+
+    def test_understanding_conflict_forces_human_review(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "conflicts": ["客户前一句说两台，后一句说四台"]
+                }
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_evidence_requires_an_observable_source(self) -> None:
+        with self.assertRaises(ValueError):
+            contract.normalize_decision(
+                business_state(
+                    customer_understanding={
+                        "need": {
+                            "status": "evidence",
+                            "statement": "客户需要扩容",
+                        }
+                    }
+                )
+            )
+
+    def test_relationship_turn_preserves_old_check_through_missing_owner_review(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="relationship",
+                pending_dependency={"feedback_due": "today 15:00", "announced": True},
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(result["handoff_owner"], "account_owner")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_relationship_turn_preserves_old_check_through_missing_due_review(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="relationship",
+                pending_dependency={"owner": "inventory", "announced": True},
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(result["handoff_owner"], "inventory")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_refusal_and_more_parts_preserve_a_valid_old_handoff(self) -> None:
+        dependency = {
+            "owner": "logistics",
+            "feedback_due": "today 17:00",
+            "announced": True,
+        }
+        for state in (
+            business_state(customer_refused=True, pending_dependency=dependency),
+            business_state(more_parts_expected=True, pending_dependency=dependency),
+        ):
+            with self.subTest(state=state):
+                result = contract.normalize_decision(state)
+                self.assertEqual(result["handoff_owner"], "logistics")
+                self.assertEqual(result["handoff_due"], "today 17:00")
+                self.assertFalse(result["allow_customer_draft"])
+
+    def test_refusal_cannot_hide_a_malformed_old_handoff(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_refused=True,
+                pending_dependency={"feedback_due": "today 17:00", "announced": True},
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(result["handoff_owner"], "account_owner")
+        self.assertFalse(result["allow_customer_draft"])
+
     def test_pure_acknowledgement_closes_without_a_draft(self) -> None:
         result = contract.normalize_decision(business_state(turn_kind="acknowledgement"))
         self.assertEqual(result["solvra_decision"], "wait")
@@ -230,8 +457,8 @@ class ResponseContractTests(unittest.TestCase):
             business_state(
                 latest_request_supersedes=True,
                 pending_dependency={
-                    "owner": "inventory",
-                    "feedback_due": "today 15:00",
+                    "owner": "logistics",
+                    "feedback_due": "today 17:00",
                     "announced": True,
                 },
             )
@@ -239,7 +466,31 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(result["mode"], "business_progress")
         self.assertEqual(result["solvra_decision"], "draft")
         self.assertEqual(result["next_step_count"], 0)
+        self.assertEqual(result["handoff_owner"], "logistics")
+        self.assertEqual(result["handoff_due"], "today 17:00")
         self.assertIn("latest request", result["reason"])
+
+    def test_new_business_request_with_missing_owner_is_reviewed(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                latest_request_supersedes=True,
+                pending_dependency={"feedback_due": "today 17:00", "announced": True},
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(result["handoff_owner"], "account_owner")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_new_business_request_with_missing_due_is_reviewed(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                latest_request_supersedes=True,
+                pending_dependency={"owner": "logistics", "announced": True},
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(result["handoff_owner"], "logistics")
+        self.assertFalse(result["allow_customer_draft"])
 
     def test_new_decisive_clarification_is_not_suppressed_by_an_old_pending_check(self) -> None:
         result = contract.normalize_decision(

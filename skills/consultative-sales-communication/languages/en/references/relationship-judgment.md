@@ -97,6 +97,11 @@ Each mode maps to one downstream action:
 4. **Action** — allow at most one main entry point. When evidence does not support an
    ask, do not invent one; it is valid to end.
 
+Understanding itself stays in a loop: `customer anchor → new or corrected understanding →
+remaining hypothesis → one low-burden verification action → update and reuse`. A customer
+correction replaces the old hypothesis; understanding without evidence may choose the next
+verification step but must not be written as customer fact.
+
 ## Value, need, and trust are separate
 
 - **Value** is what the product solves under stated conditions, including limits.
@@ -147,14 +152,22 @@ timing: send_now | wait_for_more_parts | wait_for_dependency |
 solvra_decision: draft | wait | review
 mode: business_progress | relationship_connection | social_only |
       acknowledgement_close | clarify_one_blocker | wait_for_customer | human_review
-anchor: one concrete fact or change in the latest message
 allow_customer_draft: true | false
 allow_pitch: true | false
 next_step_count: zero | one
 handoff_owner: inventory | logistics | commercial | technical | account_owner | null
 handoff_due: agreed feedback time or null
-facts_locked: model, quantity, price, tax, freight, and lead time remain evidence-bound
-relationship_note: used only when source, purpose, and expiry permit
+customer_understanding:
+  observed_customer_fact: one concrete fact or change in the latest message
+  relationship_signal: an observable relationship signal or null
+  value | need | trust:
+    status: evidence | hypothesis | unknown | conflict
+    statement: the current understanding
+    evidence_refs: required when status=evidence
+  unknowns: items still needing confirmation
+  conflicts: observations that cannot both hold; a nonempty list becomes review
+  next_relationship_action: one low-burden verification or a natural close
+  memory_candidate: a candidate relationship memory
 send_authority: unchanged
 ```
 
@@ -166,8 +179,14 @@ current state or answers the latest version without repeating the old promise. M
 conflicting, or stale handoff state goes to `review` with `account_owner`.
 `relationship_connection` and `social_only` must not append an automatic pitch;
 `acknowledgement_close` normally asks nothing; `wait_for_customer` does not repeat a
-promise; `human_review` emits no customer-ready draft. No mode can override factual,
-privacy, approval, or send gates.
+promise; `human_review` emits no customer-ready draft. A refusal or a turn still waiting
+for more parts must preserve a valid older handoff rather than drop it.
+`memory_candidate` must retain
+`statement / source_ref / observed_on / use_scope / valid_until / visibility`; the caller
+may set `reuse_allowed=true` only after the current date, scope, purpose, and visibility
+all pass. Complete metadata without that gate is `metadata_complete`, not remembered;
+missing metadata is `pending_confirmation`. No mode can override factual, privacy,
+approval, or send gates.
 
 ## Acceptance checks
 

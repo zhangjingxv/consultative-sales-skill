@@ -5,9 +5,20 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.15.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.16.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.16.0 closes two practical gaps. When a relationship turn, a refusal, or a new business question is
+answered, the earlier pending owner and feedback time remain attached; a missing owner,
+missing feedback time, or conflicting state goes to human review instead of letting the
+latest reply erase an older commitment. Customer understanding now follows a testable loop:
+customer anchor → new or corrected understanding → remaining hypothesis → one low-burden
+verification action → update and reuse. A correction replaces the old hypothesis; likes,
+warmth, and social posts are not trust scores or purchase probabilities. Complete
+relationship-note metadata still does not authorize reuse; the caller must pass the current
+date, purpose, and visibility gate. Synthetic Chinese/English behavioral equivalence and
+cross-turn responsibility tests are included.
 
 v1.15.0 turns “judge timing before wording” into an executable contract: `draft / wait /
 review`, waiting for announced follow-up parts, closing pure acknowledgements, relationship
@@ -264,8 +275,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.15.0 timing and accountability scenarios are reviewed in the
-[v1.15.0 behavioral review](tests/behavioral-review-1.15.0.md). The earlier relationship
+The v1.16.0 cross-turn responsibility and understanding-loop scenarios are reviewed in the
+[v1.16.0 behavioral review](tests/behavioral-review-1.16.0.md). The v1.15.0 timing and
+accountability scenarios are in the [v1.15.0 behavioral review](tests/behavioral-review-1.15.0.md). The earlier relationship
 judgement review is in [v1.14.0](tests/behavioral-review-1.14.0.md).
 
 For v1.8.0, an independent agent's actual replies to six original synthetic requests, reviewed

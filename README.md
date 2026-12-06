@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.15.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.16.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.16.0 补上两个真实缺口：回答关系交流、客户拒绝或新业务问题时，仍保留旧的待核责任人与反馈时间；责任人缺失、反馈时间缺失或状态冲突时转人工复核，不让当前一句抹掉旧承诺。同时把了解客户改成可验证闭环——客户锚点、新增或修正理解、待验证假设、一个低负担验证动作、更新并复用；客户纠正后旧假设失效，点赞、热络和朋友圈不算信任分或成交概率。关系备注字段齐全也不自动等于允许复用，须由调用方通过时效、用途和可见范围门禁。新增中英行为等价复核与跨轮责任测试。
 
 v1.15.0 把“先判断时机，再决定内容”落成可执行契约：`draft / wait / review`、连续补充等待、纯致谢收束、关系交流不自动推销，以及库存／物流／商务／技术待核事项的责任角色和反馈时间。新催问先承接，已告知且无新进展时等待；对方问进度、约定反馈点已到或后来消息改变请求时可如实更新，但不重复旧承诺。待核缺责任人或时间时强制人工复核。新增虚构行为复核与状态机测试；事实门禁、发送授权和单一包双语方式不变。
 
@@ -164,6 +166,6 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮时机与责任门的虚构案例复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)。关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮跨轮责任与理解闭环的虚构案例复核见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。
