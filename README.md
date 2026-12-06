@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.14.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.14.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.14.1 补齐 v1.14.0 的双语行为复核入口和英文评测用例；微信回复时机、关系判断、事实门禁与发送边界均沿用 v1.14.0，不新增客户承诺。
 
 v1.14.0 新增[关系判断](skills/consultative-sales-communication/references/relationship-judgment.md)：用具体注意、专业吸引、分寸、互惠、兑现、边界和渐进七项可观察能力，先判断这一轮该连接、推进、澄清、等待还是收住；把价值、需求、信任分开，并允许没有购买动作或自然结束。关系记忆只使用对方主动提供、用途相关且仍在时效内的信息；Solvra 等调用方只拿内部分支结果，事实门禁和发送授权保持不变。
 
@@ -161,6 +163,6 @@ python3 -m unittest discover -s tests -v
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移和文案风险检查。测试通过不证明所有模型回答正确或真实销售效果。
 
-历史行为抽查记录见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮关系判断与回复时机的虚构案例复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)。历史行为抽查记录见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。
