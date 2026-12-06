@@ -5,11 +5,13 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.13.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.13.1 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
 
-v1.13 adds [friendship-first rapport and guided selling](skills/consultative-sales-communication/languages/en/references/relationship-first-selling.md): be a partner rather than a help desk, remember and deliver before guiding, and keep guidance on the side of fuller information and easier refusal, never manufactured urgency or favours. The distilled core carries the same section.
+v1.13.1 clarifies reply sequencing in WeChat: when a later message changes the quantity, time or conditions for the same matter, reply from the latest state rather than answering obsolete fragments one by one. When several independent new questions arrive together, handle the one that most affects the next step and say when the others will be updated.
+
+v1.13.0 added [friendship-first rapport and guided selling](skills/consultative-sales-communication/languages/en/references/relationship-first-selling.md): be a partner rather than a help desk, remember and deliver before guiding, and keep guidance on the side of fuller information and easier refusal, never manufactured urgency or favours. The distilled core carries the same section.
 
 v1.12 added a [distilled core](skills/consultative-sales-communication/references/distilled-core.md):
 the whole skill compressed into one prompt that can be injected into a running agent — a

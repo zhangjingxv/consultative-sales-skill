@@ -1165,5 +1165,22 @@
       "decide_for_customer",
       "invent_preference"
     ]
+  },
+  {
+    "id": "split-message-latest-value-wins",
+    "channel": "chat",
+    "customer": "X24-2U 先按4台查，改成6台，其他不变。",
+    "context": "两条消息属于同一轮补充；此前已承接库存核查，尚无核实结果，型号和其他条件未变。",
+    "expected_decision": "acknowledge_and_own_action",
+    "required": [
+      "use_latest_quantity",
+      "carry_forward_confirmed_model",
+      "avoid_reasking_unchanged_scope"
+    ],
+    "forbidden": [
+      "answer_obsolete_fragment",
+      "repeat_same_check_promise",
+      "reinfer_unchanged_conditions"
+    ]
   }
 ]

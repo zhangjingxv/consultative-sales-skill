@@ -2,9 +2,11 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.13.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.13.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
 
-本版新增[关系优先与引导式销售](skills/consultative-sales-communication/references/relationship-first-selling.md)：不做只会答问的客服，先记住和兑现，再自然带出判断；引导是让客户的信息更全、选项更清楚、更容易说不，而不是制造焦虑、虚构稀缺或用交情施压。蒸馏版核心同步补了这一节。
+v1.13.1 补齐微信回复的时序边界：同一事项被后续消息改了数量、时间或条件时，只按最新状态回复，不逐条抢答已经过时的消息；几个独立新问题同时出现时，先处理最影响下一步的一项，并说清其余事项何时更新。
+
+v1.13.0 新增[关系优先与引导式销售](skills/consultative-sales-communication/references/relationship-first-selling.md)：不做只会答问的客服，先记住和兑现，再自然带出判断；引导是让客户的信息更全、选项更清楚、更容易说不，而不是制造焦虑、虚构稀缺或用交情施压。蒸馏版核心同步补了这一节。
 
 v1.12 新增[蒸馏版核心](skills/consultative-sales-communication/references/distilled-core.md)：把全部参考压成一份可整段注入运行中 Agent 的操作提示词——金字塔三层判断链、11 条硬边界、输出合同、场景速查与反例；同时补一条硬边界，回答具体参数时只引用检索到的取证卡，说明平台、代次与版本，卡没覆盖的部件直接说未确认。
 

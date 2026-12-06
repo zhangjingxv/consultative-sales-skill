@@ -18,7 +18,11 @@ stock or delivery checks and route them to someone who can verify the result.
 When the same check is already in progress, carry forward the earlier acknowledgment
 and wait for a verified update or the agreed checkpoint. If asked directly for
 status, give the current facts. Keep agreed checkpoints even when the outcome
-is still pending. Use [follow-up priority](follow-up-and-pipeline.md) for outbound
+is still pending. For the same matter, the latest message supersedes an earlier
+quantity, time or condition: carry the old message as context, but do not answer
+obsolete fragments separately. If several independent new questions arrive, handle
+the one that most affects the next step and say when the others will be updated.
+Use [follow-up priority](follow-up-and-pipeline.md) for outbound
 follow-up based on an agreement, relevant new evidence, or a service obligation.
 
 One sentence may suffice. A natural line break can separate thoughts inside
