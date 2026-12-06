@@ -40,6 +40,6 @@ Internal decision: Need and fit are evidenced, so relevant value may be explaine
 
 ## 结论 / Conclusion
 
-此次修复让判断层既能“该等就等”，也能在需求与适配都成立时“该讲就讲”。结构测试和合成复核通过，不代表真实客户关系、成交或商业结果已经得到证明。
+此次修复让判断层既能“该等就等”，也能在需求与适配都成立时“该讲就讲”。文档级回归同时锁定微信五类短回复和回复时机：新问题及时接、连续补充先等、已承接的核查不重复“我查一下”、纯致谢可收住；同一条草稿可换行，多气泡仍按多次发送处理。结构测试和合成复核通过，不代表真实客户关系、成交或商业结果已经得到证明。
 
-The fix lets the decision layer wait when evidence is insufficient and present value when need and fit are both evidenced. Passing structural and synthetic reviews does not prove real relationship improvement, conversion, or commercial outcomes.
+The fix lets the decision layer wait when evidence is insufficient and present value when need and fit are both evidenced. A document-level regression now also guards the five Chinese short-reply scenarios and reply-timing boundaries: a multiline draft remains one message, while multiple bubbles remain multiple independently authorized sends. Passing structural and synthetic reviews does not prove real relationship improvement, conversion, or commercial outcomes.

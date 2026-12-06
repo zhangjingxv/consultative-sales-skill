@@ -13,7 +13,9 @@ v1.16.1 fixes an over-conservative decision gap that could make Solvra silent wh
 present value. A business turn now returns `allow_pitch=true` only when both the need and the
 product value are evidence-backed and `value.fit` is `fit` or `partial`. Unknown need, unknown
 value, mismatch, relationship turns, and social turns remain `allow_pitch=false`. This signal
-does not grant purchasing promises, prices, inventory, pressure, or send authority.
+does not grant purchasing promises, prices, inventory, pressure, or send authority. A
+document-level regression test now guards the five Chinese short-reply scenarios and their
+timing rules, including one multiline draft versus multiple independently authorized sends.
 
 v1.16.0 closes two practical gaps. When a relationship turn, a refusal, or a new business question is
 answered, the earlier pending owner and feedback time remain attached; a missing owner,

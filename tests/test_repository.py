@@ -65,6 +65,32 @@ class RepositoryTests(unittest.TestCase):
                 rules = {finding["rule"] for finding in module.lint(case["text"])}
                 self.assertEqual(rules, set(case["expected_rules"]))
 
+    def test_wechat_short_reply_method_and_timing_guards(self) -> None:
+        playbook = (SKILL / "references" / "channel-playbooks.md").read_text(encoding="utf-8")
+        for required in (
+            "### 回复契机",
+            "有明确的新问题，尽快回应",
+            "先等这一轮说完",
+            "省下重复的「我查一下」",
+            "纯致谢可收住",
+            "### 虚构微信来回对照",
+            "### 单条分段草稿",
+            "换行属于正文",
+            "多个微信气泡会产生多次发送",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, playbook)
+
+        for short_reply in (
+            "您现场卡明早10点，我先核调拨和运输，确认能不能赶上再回您",
+            "X24-2U 按刚才那份配，这次数量是多少台？",
+            "收到，X24-2U 这批含税单价多少？",
+            "爬完一趟腿都软了，今天好好歇歇",
+            "不客气哈",
+        ):
+            with self.subTest(short_reply=short_reply):
+                self.assertIn(short_reply, playbook)
+
     def test_dependency_free_skill_validator(self) -> None:
         script = ROOT / "scripts" / "validate_skill.py"
         spec = importlib.util.spec_from_file_location("validate_skill", script)
