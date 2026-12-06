@@ -19,7 +19,8 @@
     "relationship_signal": "客户主动追问此前约定事项",
     "value": {
       "status": "unknown",
-      "statement": ""
+      "statement": "",
+      "fit": "unknown"
     },
     "need": {
       "status": "evidence",

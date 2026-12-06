@@ -19,6 +19,7 @@ HANDOFF_OWNERS = {"inventory", "logistics", "commercial", "technical", "account_
 ACTION_OWNERS = {"self", "customer", "third_party", "none"}
 UNDERSTANDING_STATUSES = {"evidence", "hypothesis", "unknown", "conflict"}
 UNDERSTANDING_DIMENSIONS = ("value", "need", "trust")
+VALUE_FIT_STATUSES = {"fit", "partial", "mismatch", "unknown"}
 MEMORY_REQUIRED_FIELDS = (
     "statement",
     "source_ref",
@@ -85,11 +86,24 @@ def _normalize_dimension(name: str, raw: Any) -> dict[str, Any]:
             f"customer_understanding.{name}.evidence_refs is required for evidence"
         )
 
-    return {
+    normalized = {
         "status": status,
         "statement": statement,
         "evidence_refs": evidence_refs,
     }
+    if name == "value":
+        fit = raw.get("fit", "unknown")
+        if fit not in VALUE_FIT_STATUSES:
+            raise ValueError(
+                "customer_understanding.value.fit must be one of "
+                f"{sorted(VALUE_FIT_STATUSES)}"
+            )
+        if status == "unknown" and fit != "unknown":
+            raise ValueError(
+                "customer_understanding.value.fit cannot be known when value status is unknown"
+            )
+        normalized["fit"] = fit
+    return normalized
 
 
 def _normalize_memory_candidate(raw: Any) -> dict[str, Any] | None:
@@ -236,6 +250,24 @@ def _result(
         "send_authority": "unchanged",
         "reason": reason,
     }
+
+
+def _can_present_product(kind: str, understanding: dict[str, Any]) -> bool:
+    """Allow value explanation only when both need and fit are evidence-backed.
+
+    This flag permits presenting a relevant product or trade-off; it does not
+    authorize a purchase claim, pressure, inventory promise, price, or send.
+    """
+
+    if kind != "business":
+        return False
+    need = understanding["need"]
+    value = understanding["value"]
+    return (
+        need["status"] == "evidence"
+        and value["status"] == "evidence"
+        and value["fit"] in {"fit", "partial"}
+    )
 
 
 def normalize_decision(state: dict[str, Any]) -> dict[str, Any]:
@@ -458,6 +490,7 @@ def _normalize_turn_decision(
             mode="business_progress",
             solvra_decision="draft",
             allow_customer_draft=True,
+            allow_pitch=_can_present_product(kind, understanding),
             next_step_count=1,
             handoff_owner=dependency_owner,
             handoff_due=dependency_due,
@@ -488,6 +521,7 @@ def _normalize_turn_decision(
             mode="business_progress",
             solvra_decision="draft",
             allow_customer_draft=True,
+            allow_pitch=_can_present_product(kind, understanding),
             next_step_count=1,
             handoff_owner=dependency_owner,
             handoff_due=dependency_due,
@@ -500,6 +534,7 @@ def _normalize_turn_decision(
             mode="business_progress",
             solvra_decision="draft",
             allow_customer_draft=True,
+            allow_pitch=_can_present_product(kind, understanding),
             next_step_count=0,
             handoff_owner=dependency_owner,
             handoff_due=dependency_due,
@@ -534,6 +569,7 @@ def _normalize_turn_decision(
         mode="business_progress",
         solvra_decision="draft",
         allow_customer_draft=True,
+        allow_pitch=_can_present_product(kind, understanding),
         next_step_count=0,
         reason="answer the current business question without adding pressure",
     )

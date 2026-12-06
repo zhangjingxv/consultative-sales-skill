@@ -223,6 +223,7 @@ class ResponseContractTests(unittest.TestCase):
                         "status": "evidence",
                         "statement": "产品满足已核实的一项技术要求",
                         "evidence_refs": ["spec_card:2026-12-07#value-fit"],
+                        "fit": "fit",
                     }
                 }
             )
@@ -246,6 +247,7 @@ class ResponseContractTests(unittest.TestCase):
                         "status": "evidence",
                         "statement": "当前产品不支持该代际原槽位",
                         "evidence_refs": ["spec_card:2026-12-07#incompatible"],
+                        "fit": "mismatch",
                     },
                     "next_relationship_action": "如实说明不匹配，再确认是否接受替代路径",
                 }
@@ -256,6 +258,108 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(understanding["value"]["status"], "evidence")
         self.assertIn("不支持", understanding["value"]["statement"])
         self.assertFalse(result["allow_pitch"])
+
+    def test_confirmed_need_and_evidence_backed_fit_allow_relevant_value(self) -> None:
+        for fit in ("fit", "partial"):
+            for route, overrides in (
+                ("default", {}),
+                ("latest_request", {"latest_request_supersedes": True}),
+                (
+                    "next_action",
+                    {"next_action_needed": True, "action_owner": "self"},
+                ),
+            ):
+                with self.subTest(fit=fit, route=route):
+                    result = contract.normalize_decision(
+                        business_state(
+                            **overrides,
+                            customer_understanding={
+                                "need": {
+                                    "status": "evidence",
+                                    "statement": "客户需要三台双电源机架服务器",
+                                    "evidence_refs": [
+                                        "customer_message:2026-12-07#requirement"
+                                    ],
+                                },
+                                "value": {
+                                    "status": "evidence",
+                                    "statement": "候选项覆盖主要算力与电源要求，仍需核一项扩展限制",
+                                    "evidence_refs": ["spec_card:2026-12-07#fit"],
+                                    "fit": fit,
+                                },
+                            },
+                        )
+                    )
+                    self.assertEqual(result["mode"], "business_progress")
+                    self.assertEqual(result["solvra_decision"], "draft")
+                    self.assertTrue(result["allow_pitch"])
+                    self.assertEqual(result["send_authority"], "unchanged")
+
+    def test_confirmed_need_with_unknown_value_blocks_a_pitch(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要三台双电源机架服务器",
+                        "evidence_refs": ["customer_message:2026-12-07#requirement"],
+                    },
+                    "value": {"status": "unknown", "fit": "unknown"},
+                }
+            )
+        )
+        self.assertFalse(result["allow_pitch"])
+
+    def test_relationship_or_social_turn_does_not_pitch_even_with_fit(self) -> None:
+        for kind in ("relationship", "social"):
+            with self.subTest(kind=kind):
+                result = contract.normalize_decision(
+                    business_state(
+                        turn_kind=kind,
+                        customer_understanding={
+                            "need": {
+                                "status": "evidence",
+                                "statement": "客户需要三台双电源机架服务器",
+                                "evidence_refs": ["customer_message:2026-12-07#requirement"],
+                            },
+                            "value": {
+                                "status": "evidence",
+                                "statement": "候选项覆盖已确认要求",
+                                "evidence_refs": ["spec_card:2026-12-07#fit"],
+                                "fit": "fit",
+                            },
+                        },
+                    )
+                )
+                self.assertFalse(result["allow_pitch"])
+
+    def test_value_fit_cannot_be_known_when_value_is_unknown(self) -> None:
+        with self.assertRaises(ValueError):
+            contract.normalize_decision(
+                business_state(
+                    customer_understanding={
+                        "value": {
+                            "status": "unknown",
+                            "fit": "fit",
+                        }
+                    }
+                )
+            )
+
+    def test_invalid_value_fit_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            contract.normalize_decision(
+                business_state(
+                    customer_understanding={
+                        "value": {
+                            "status": "evidence",
+                            "statement": "已检索到产品证据",
+                            "evidence_refs": ["spec_card:2026-12-07#fit"],
+                            "fit": "probably",
+                        }
+                    }
+                )
+            )
 
     def test_complete_relationship_memory_can_be_recalled_without_false_familiarity(self) -> None:
         result = contract.normalize_decision(

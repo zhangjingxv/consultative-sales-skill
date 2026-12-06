@@ -93,7 +93,12 @@ handoff_due: 约定反馈时间或 null
 customer_understanding:
   observed_customer_fact: 客户刚说出的一个具体事实或变化
   relationship_signal: 可观察的关系信号或 null
-  value | need | trust:
+  value:
+    status: evidence | hypothesis | unknown | conflict
+    statement: 理解内容
+    evidence_refs: 证据来源；status=evidence 时不可为空
+    fit: fit | partial | mismatch | unknown
+  need | trust:
     status: evidence | hypothesis | unknown | conflict
     statement: 理解内容
     evidence_refs: 证据来源；status=evidence 时不可为空
@@ -104,7 +109,7 @@ customer_understanding:
 send_authority: unchanged
 ```
 
-`pending_dependency` 必须有责任角色和反馈时间。尚未告知客户的新核查应先起草承接；已告知且没有新问题、新结果或约定节点时等待；对方问进度、反馈点已到或后来消息改变同一请求时允许报告当前真实状态或承接最新版本，但不重复旧承诺。责任人、反馈时间、状态事实或新旧请求关系冲突时，转 `account_owner` 复核；客户拒绝或仍在补充时也不能丢掉合法旧待核信息。`memory_candidate` 必须保留 `statement / source_ref / observed_on / use_scope / valid_until / visibility`，并由调用方在当前日期、用途、范围和可见性均通过后显式传入 `reuse_allowed=true`。字段齐全但未放行时状态只能是 `metadata_complete`，不得声称“记得”；字段不全时只能是 `pending_confirmation`。`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
+`pending_dependency` 必须有责任角色和反馈时间。尚未告知客户的新核查应先起草承接；已告知且没有新问题、新结果或约定节点时等待；对方问进度、反馈点已到或后来消息改变同一请求时允许报告当前真实状态或承接最新版本，但不重复旧承诺。责任人、反馈时间、状态事实或新旧请求关系冲突时，转 `account_owner` 复核；客户拒绝或仍在补充时也不能丢掉合法旧待核信息。`allow_pitch=true` 只表示当前业务回合中，需求与产品证据均已确认且 `value.fit` 为 `fit` 或 `partial`，可以解释相关价值和取舍；不授权采购承诺、价格、库存、施压或真实发送。`memory_candidate` 必须保留 `statement / source_ref / observed_on / use_scope / valid_until / visibility`，并由调用方在当前日期、用途、范围和可见性均通过后显式传入 `reuse_allowed=true`。字段齐全但未放行时状态只能是 `metadata_complete`，不得声称“记得”；字段不全时只能是 `pending_confirmation`。`relationship_connection` 和 `social_only` 不得自动追加产品推荐；`acknowledgement_close` 默认不生成追问；`wait_for_customer` 不重复承诺；`human_review` 不生成可发送正文。任何模式都不能覆盖报价、库存、兼容性、交期、隐私或人工发送门禁。
 
 ## 验收口径
 

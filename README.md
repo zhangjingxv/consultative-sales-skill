@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.16.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.16.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.16.1 修复一个会让 Solvra 过度沉默的判断缺口：当业务回合中需求已有证据、产品价值已有证据，且 `value.fit` 为 `fit` 或 `partial` 时，输出 `allow_pitch=true`，允许解释相关价值和取舍；需求未知、价值未知、适配不符、关系交流或社交交流仍保持 `allow_pitch=false`。该信号不授权采购承诺、价格、库存、施压或真实发送。
 
 v1.16.0 补上两个真实缺口：回答关系交流、客户拒绝或新业务问题时，仍保留旧的待核责任人与反馈时间；责任人缺失、反馈时间缺失或状态冲突时转人工复核，不让当前一句抹掉旧承诺。同时把了解客户改成可验证闭环——客户锚点、新增或修正理解、待验证假设、一个低负担验证动作、更新并复用；客户纠正后旧假设失效，点赞、热络和朋友圈不算信任分或成交概率。关系备注字段齐全也不自动等于允许复用，须由调用方通过时效、用途和可见范围门禁。新增中英行为等价复核与跨轮责任测试。
 
@@ -166,6 +168,6 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮跨轮责任与理解闭环的虚构案例复核见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮 `value.fit / allow_pitch` 的虚构案例复核见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

@@ -5,9 +5,15 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.16.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.16.1 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.16.1 fixes an over-conservative decision gap that could make Solvra silent when it should
+present value. A business turn now returns `allow_pitch=true` only when both the need and the
+product value are evidence-backed and `value.fit` is `fit` or `partial`. Unknown need, unknown
+value, mismatch, relationship turns, and social turns remain `allow_pitch=false`. This signal
+does not grant purchasing promises, prices, inventory, pressure, or send authority.
 
 v1.16.0 closes two practical gaps. When a relationship turn, a refusal, or a new business question is
 answered, the earlier pending owner and feedback time remain attached; a missing owner,
@@ -275,7 +281,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.16.0 cross-turn responsibility and understanding-loop scenarios are reviewed in the
+The v1.16.1 `value.fit / allow_pitch` scenarios are reviewed in the
+[v1.16.1 behavioral review](tests/behavioral-review-1.16.1.md); v1.16.0 cross-turn
+responsibility and understanding-loop scenarios are in the
 [v1.16.0 behavioral review](tests/behavioral-review-1.16.0.md). The v1.15.0 timing and
 accountability scenarios are in the [v1.15.0 behavioral review](tests/behavioral-review-1.15.0.md). The earlier relationship
 judgement review is in [v1.14.0](tests/behavioral-review-1.14.0.md).

@@ -160,7 +160,12 @@ handoff_due: agreed feedback time or null
 customer_understanding:
   observed_customer_fact: one concrete fact or change in the latest message
   relationship_signal: an observable relationship signal or null
-  value | need | trust:
+  value:
+    status: evidence | hypothesis | unknown | conflict
+    statement: the current understanding
+    evidence_refs: required when status=evidence
+    fit: fit | partial | mismatch | unknown
+  need | trust:
     status: evidence | hypothesis | unknown | conflict
     statement: the current understanding
     evidence_refs: required when status=evidence
@@ -181,6 +186,9 @@ conflicting, or stale handoff state goes to `review` with `account_owner`.
 `acknowledgement_close` normally asks nothing; `wait_for_customer` does not repeat a
 promise; `human_review` emits no customer-ready draft. A refusal or a turn still waiting
 for more parts must preserve a valid older handoff rather than drop it.
+`allow_pitch=true` means only that a business turn has evidence-backed need and product
+value, with `value.fit` set to `fit` or `partial`, so relevant value and trade-offs may be
+explained. It grants no purchasing promise, price, inventory, pressure, or send authority.
 `memory_candidate` must retain
 `statement / source_ref / observed_on / use_scope / valid_until / visibility`; the caller
 may set `reuse_allowed=true` only after the current date, scope, purpose, and visibility
