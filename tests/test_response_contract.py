@@ -676,5 +676,418 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(json.loads(run.stdout)["solvra_decision"], "wait")
 
 
+class ICTAgentContractTests(unittest.TestCase):
+    def test_deal_context_preserves_roles_and_unknown_roles(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                deal_context={
+                    "customer_ref": "CUSTOMER-SYNTH-01",
+                    "deal_ref": "DEAL-SYNTH-01",
+                    "stage": "technical_validation",
+                    "purchase_path": "integrator",
+                    "roles": {
+                        "technical": "TECH-SYNTH-01",
+                        "buyer": "BUYER-SYNTH-01",
+                    },
+                }
+            )
+        )
+
+        self.assertEqual(result["deal_context"]["stage"], "technical_validation")
+        self.assertEqual(result["deal_context"]["purchase_path"], "integrator")
+        self.assertEqual(result["deal_context"]["roles"]["technical"], "TECH-SYNTH-01")
+        self.assertEqual(result["deal_context"]["roles"]["buyer"], "BUYER-SYNTH-01")
+        self.assertEqual(result["deal_context"]["roles"]["payer"], "unknown")
+
+    def test_ict_quantity_must_be_a_positive_integer(self) -> None:
+        valid = contract.normalize_decision(
+            business_state(ict_need={"scenario": "configuration", "quantity": 3})
+        )
+        self.assertEqual(valid["ict_need"]["quantity"], 3)
+
+        for quantity in (0, -1, 2.5, True):
+            with self.subTest(quantity=quantity):
+                with self.assertRaises(ValueError):
+                    contract.normalize_decision(
+                        business_state(
+                            ict_need={"scenario": "configuration", "quantity": quantity}
+                        )
+                    )
+
+    def test_structured_evidence_requires_as_of(self) -> None:
+        with self.assertRaises(ValueError):
+            contract.normalize_decision(
+                business_state(
+                    deal_context={"deal_ref": "DEAL-SYNTH-01"},
+                    evidence=[
+                        {
+                            "ref": "tech:1",
+                            "kind": "technical",
+                            "observed_on": "2026-12-07",
+                            "valid_until": "2026-12-31",
+                            "applies_to": "DEAL-SYNTH-01",
+                        }
+                    ],
+                )
+            )
+
+    def test_future_observation_date_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "observed_on cannot be after as_of"):
+            contract.normalize_decision(
+                business_state(
+                    deal_context={"deal_ref": "DEAL-SYNTH-01"},
+                    as_of="2026-12-07",
+                    evidence=[
+                        {
+                            "ref": "tech:future",
+                            "kind": "technical",
+                            "observed_on": "2027-01-01",
+                            "valid_until": "2027-01-31",
+                            "applies_to": "DEAL-SYNTH-01",
+                        }
+                    ],
+                )
+            )
+
+    def test_ict_context_without_structured_evidence_blocks_a_pitch(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                ict_need={"scenario": "configuration", "workload": "2U server"},
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要一台 2U 服务器",
+                        "evidence_refs": ["customer:1"],
+                    },
+                    "value": {
+                        "status": "evidence",
+                        "statement": "候选产品满足已核实要求",
+                        "evidence_refs": ["tech:1"],
+                        "fit": "fit",
+                    },
+                },
+            )
+        )
+
+        self.assertEqual(result["pitch_basis"]["status"], "blocked")
+        self.assertEqual(result["pitch_basis"]["missing_refs"], ["tech:1"])
+        self.assertFalse(result["allow_pitch"])
+
+    def test_out_of_scope_evidence_cannot_support_a_pitch(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                deal_context={"deal_ref": "DEAL-SYNTH-01"},
+                ict_need={"scenario": "configuration", "workload": "2U server"},
+                as_of="2026-12-07",
+                evidence=[
+                    {
+                        "ref": "tech:other-deal",
+                        "kind": "technical",
+                        "observed_on": "2026-12-01",
+                        "valid_until": "2026-12-31",
+                        "applies_to": "DEAL-OTHER-01",
+                    }
+                ],
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要一台 2U 服务器",
+                        "evidence_refs": ["customer:1"],
+                    },
+                    "value": {
+                        "status": "evidence",
+                        "statement": "候选产品满足已核实要求",
+                        "evidence_refs": ["tech:other-deal"],
+                        "fit": "fit",
+                    },
+                },
+            )
+        )
+
+        self.assertEqual(result["pitch_basis"]["status"], "blocked")
+        self.assertEqual(
+            result["pitch_basis"]["out_of_scope_refs"], ["tech:other-deal"]
+        )
+        self.assertFalse(result["allow_pitch"])
+        self.assertEqual(result["send_authority"], "unchanged")
+
+    def test_expired_commercial_evidence_cannot_support_a_pitch(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                deal_context={"deal_ref": "DEAL-SYNTH-02"},
+                as_of="2026-12-07",
+                evidence=[
+                    {
+                        "ref": "quote:expired",
+                        "kind": "commercial",
+                        "observed_on": "2026-11-01",
+                        "valid_until": "2026-12-06",
+                        "applies_to": "DEAL-SYNTH-02",
+                    }
+                ],
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要当前有效报价",
+                        "evidence_refs": ["customer:1"],
+                    },
+                    "value": {
+                        "status": "evidence",
+                        "statement": "历史报价覆盖客户要求",
+                        "evidence_refs": ["quote:expired"],
+                        "fit": "fit",
+                    },
+                },
+            )
+        )
+
+        self.assertEqual(result["evidence"][0]["effective_status"], "expired")
+        self.assertEqual(result["pitch_basis"]["status"], "blocked")
+        self.assertFalse(result["allow_pitch"])
+        self.assertEqual(result["solvra_decision"], "review")
+
+    def test_current_in_scope_technical_evidence_supports_matching_value(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                deal_context={"deal_ref": "DEAL-SYNTH-03"},
+                ict_need={"scenario": "configuration", "workload": "2U server"},
+                as_of="2026-12-07",
+                evidence=[
+                    {
+                        "ref": "tech:current",
+                        "kind": "technical",
+                        "observed_on": "2026-12-05",
+                        "valid_until": "2026-12-31",
+                        "applies_to": "DEAL-SYNTH-03",
+                    }
+                ],
+                customer_understanding={
+                    "need": {
+                        "status": "evidence",
+                        "statement": "客户需要一台 2U 服务器",
+                        "evidence_refs": ["customer:1"],
+                    },
+                    "value": {
+                        "status": "evidence",
+                        "statement": "当前技术证据支持该产品匹配",
+                        "evidence_refs": ["tech:current"],
+                        "fit": "fit",
+                    },
+                },
+            )
+        )
+
+        self.assertEqual(result["pitch_basis"]["status"], "allowed")
+        self.assertTrue(result["allow_pitch"])
+        self.assertEqual(result["solvra_decision"], "draft")
+        self.assertEqual(result["send_authority"], "unchanged")
+
+    def test_unrelated_old_dependencies_do_not_block_a_relationship_turn(self) -> None:
+        dependencies = [
+            {
+                "job_id": "JOB-INVENTORY-01",
+                "kind": "inventory",
+                "owner": "inventory",
+                "feedback_due": "2026-12-07 15:00",
+                "announced": True,
+                "status": "pending",
+                "relevant_to_current_turn": False,
+            },
+            {
+                "job_id": "JOB-LOGISTICS-01",
+                "kind": "logistics",
+                "owner": "logistics",
+                "feedback_due": "2026-12-07 17:00",
+                "announced": True,
+                "status": "pending",
+                "relevant_to_current_turn": False,
+            },
+        ]
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="relationship",
+                pending_dependencies=dependencies,
+                customer_understanding={
+                    "observed_customer_fact": "客户主动分享周末去爬山",
+                    "next_relationship_action": "自然回应爬山这件事，不追问订单",
+                },
+            )
+        )
+
+        self.assertEqual(result["mode"], "relationship_connection")
+        self.assertTrue(result["allow_customer_draft"])
+        self.assertEqual(len(result["pending_dependencies"]), 2)
+        self.assertEqual(
+            [item["job_id"] for item in result["pending_dependencies"]],
+            ["JOB-INVENTORY-01", "JOB-LOGISTICS-01"],
+        )
+
+    def test_a_relevant_conflicting_dependency_forces_human_review(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                pending_dependencies=[
+                    {
+                        "job_id": "JOB-CONFLICT-01",
+                        "kind": "commercial",
+                        "owner": "commercial",
+                        "feedback_due": "2026-12-07 16:00",
+                        "announced": True,
+                        "status": "conflict",
+                        "relevant_to_current_turn": True,
+                    }
+                ]
+            )
+        )
+
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertFalse(result["allow_customer_draft"])
+        self.assertEqual(result["handoff_owner"], "commercial")
+
+    def test_query_capabilities_require_real_system_authorization(self) -> None:
+        capabilities = (
+            "request_technical_verification",
+            "request_configuration",
+            "request_quote_check",
+            "request_inventory_check",
+            "request_logistics_check",
+            "request_contract_review",
+        )
+        for capability in capabilities:
+            with self.subTest(capability=capability):
+                result = contract.normalize_decision(
+                    business_state(
+                        agent_request={
+                            "capability": capability,
+                            "scope": "DEAL-SYNTH-04",
+                        }
+                    )
+                )
+                action = result["next_agent_action"]
+                self.assertEqual(action["capability"], capability)
+                self.assertFalse(action["operation_allowed"])
+                self.assertTrue(action["authorization_required"])
+                self.assertEqual(result["send_authority"], "unchanged")
+
+    def test_query_capabilities_require_a_non_empty_scope(self) -> None:
+        for capability in sorted(contract.QUERY_CAPABILITIES):
+            with self.subTest(capability=capability):
+                with self.assertRaisesRegex(ValueError, "scope is required"):
+                    contract.normalize_decision(
+                        business_state(agent_request={"capability": capability})
+                    )
+
+    def test_draft_and_passive_agent_actions_do_not_require_operation_authorization(self) -> None:
+        for capability in ("draft_customer_message", "wait", "human_review"):
+            with self.subTest(capability=capability):
+                result = contract.normalize_decision(
+                    business_state(
+                        agent_request={"capability": capability, "scope": "DEAL-SYNTH-05"}
+                    )
+                )
+                action = result["next_agent_action"]
+                self.assertEqual(action["capability"], capability)
+                self.assertTrue(action["operation_allowed"])
+                self.assertFalse(action["authorization_required"])
+                self.assertEqual(result["send_authority"], "unchanged")
+
+    def test_wait_state_overrides_a_requested_query(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                more_parts_expected=True,
+                agent_request={
+                    "capability": "request_inventory_check",
+                    "scope": "DEAL-SYNTH-05",
+                },
+            )
+        )
+
+        action = result["next_agent_action"]
+        self.assertEqual(result["solvra_decision"], "wait")
+        self.assertEqual(action["capability"], "wait")
+        self.assertTrue(action["operation_allowed"])
+        self.assertFalse(action["authorization_required"])
+        self.assertIn("overrides", action["reason"])
+
+    def test_review_state_overrides_a_requested_query(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                state_conflict=True,
+                agent_request={
+                    "capability": "request_quote_check",
+                    "scope": "DEAL-SYNTH-05",
+                },
+            )
+        )
+
+        action = result["next_agent_action"]
+        self.assertEqual(result["solvra_decision"], "review")
+        self.assertEqual(action["capability"], "human_review")
+        self.assertTrue(action["operation_allowed"])
+        self.assertFalse(action["authorization_required"])
+        self.assertIn("overrides", action["reason"])
+
+    def test_status_question_routes_inventory_dependency_to_a_bounded_query(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_asked_status=True,
+                pending_dependencies=[
+                    {
+                        "job_id": "JOB-INVENTORY-02",
+                        "kind": "inventory",
+                        "owner": "inventory",
+                        "feedback_due": "2026-12-07 15:00",
+                        "announced": True,
+                        "status": "pending",
+                        "relevant_to_current_turn": True,
+                    }
+                ],
+            )
+        )
+
+        action = result["next_agent_action"]
+        self.assertEqual(action["capability"], "request_inventory_check")
+        self.assertEqual(action["scope"], "JOB-INVENTORY-02")
+        self.assertFalse(action["operation_allowed"])
+        self.assertTrue(action["authorization_required"])
+
+    def test_quote_and_delivery_scenarios_route_to_the_right_agent_capability(self) -> None:
+        quote = contract.normalize_decision(
+            business_state(ict_need={"scenario": "quote", "quantity": 2})
+        )
+        self.assertEqual(
+            quote["next_agent_action"]["capability"], "request_quote_check"
+        )
+
+        inventory = contract.normalize_decision(
+            business_state(
+                ict_need={"scenario": "inventory_delivery", "quantity": 2}
+            )
+        )
+        self.assertEqual(
+            inventory["next_agent_action"]["capability"], "request_inventory_check"
+        )
+
+        logistics = contract.normalize_decision(
+            business_state(
+                ict_need={
+                    "scenario": "inventory_delivery",
+                    "quantity": 2,
+                    "delivery_target": "2026-12-08 10:00",
+                }
+            )
+        )
+        self.assertEqual(
+            logistics["next_agent_action"]["capability"], "request_logistics_check"
+        )
+
+    def test_unknown_agent_capability_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            contract.normalize_decision(
+                business_state(
+                    agent_request={"capability": "place_order", "scope": "DEAL-SYNTH-06"}
+                )
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

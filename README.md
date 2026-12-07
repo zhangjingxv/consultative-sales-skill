@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.16.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.17.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.17.0 把方向继续收紧到 **ICT 商机**：新增[ICT 项目推进手册](skills/consultative-sales-communication/references/ict-project-playbook.md)和[Agent 能力契约](skills/consultative-sales-communication/references/agent-capabilities.md)。客户原话、采购路径、六类角色、场景、数量、硬约束、交期、服务范围和待核事项先被冻结，再由 `response_contract.py` 选出 `draft / wait / review` 与九个白名单能力中的一个。Skill 不自行查价、库存、兼容性、交期或合同，也不发送消息；真实系统查询需要当前授权和明确 `scope`，结果必须回流为带来源、观察日期、有效期和适用范围的证据。未来日期、过期、越范围、冲突或缺少结构化证据都会阻断价值表达。历史资料仍只提炼原创方法，不收录原文件、真实客户或私有资料。
 
 v1.16.1 修复一个会让 Solvra 过度沉默的判断缺口：当业务回合中需求已有证据、产品价值已有证据，且 `value.fit` 为 `fit` 或 `partial` 时，输出 `allow_pitch=true`，允许解释相关价值和取舍；需求未知、价值未知、适配不符、关系交流或社交交流仍保持 `allow_pitch=false`。该信号不授权采购承诺、价格、库存、施压或真实发送。同时新增微信五类短回复与回复时机的文档级回归测试，防止后续改动丢失“听懂对方—接住这一句—选一个合适的下一步”以及单条分段、多气泡授权的边界。
 
@@ -59,6 +61,8 @@ v1.10 起补齐渠道生意的四种现实：**中间商的双边身份**（求�
 | [客户背景与话题](skills/consultative-sales-communication/references/customer-context.md) | 理解客户处境、顾虑与偏好，从可见事实自然回应，保留来源和日期，不从社交内容猜测购买意愿 |
 | [了解与信任](skills/consultative-sales-communication/references/ethics-and-trust.md) | 听懂并允许纠正，按偏好合作、兑现承诺与修复失约，不把熟悉程度当信任 |
 | [项目与成交推进](skills/consultative-sales-communication/references/deal-progress.md) | 理清 ICT 交易链、当前阻塞和关闭条件，条件确认后提出下单等具体动作 |
+| [ICT 项目推进手册](skills/consultative-sales-communication/references/ict-project-playbook.md) | 冻结新询价、配置、核价、库存交期与多人渠道中的事实、阻塞和下一步 |
+| [Agent 能力契约](skills/consultative-sales-communication/references/agent-capabilities.md) | 将项目事实变成受授权的查询、草稿、等待或人工复核，并分离事实、执行与发送 |
 | [价值比较](skills/consultative-sales-communication/references/value-comparison.md) | 对齐比较口径，使用可核对的成本公式与明确假设，区分工时等值和实际现金收益 |
 
 上述模块均提供包内英文对应资料。沿用按需读取、事实核验、拒绝范围与服务责任判断，以及中英文混合文案检查。
@@ -108,6 +112,8 @@ Use $consultative-sales-communication. The customer said “we already have a lo
 ```
 
 明确指定的输出语言优先；否则跟随用户请求语言，无法判断时默认中文。不需要重新安装。英文任务只按需读取包内英文指南和参考资料。
+
+接入 Solvra 等运行中 Agent 时，建议顺序为：`判断时机 → 冻结 ICT 商机事实 → 请求一个受控能力 → 回流证据 → 重新过事实门禁 → 生成或拒绝草稿 → 独立申请发送授权与等待回执`。查询成功不等于事实已接受，草稿存在也不等于可以发送；`send_authority` 始终为 `unchanged`。
 
 默认输出：
 
@@ -168,6 +174,6 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮 `value.fit / allow_pitch` 的虚构案例复核见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮 ICT 与 Agent 能力的虚构案例复核见 [v1.17.0](tests/behavioral-review-1.17.0.md)；`value.fit / allow_pitch` 见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

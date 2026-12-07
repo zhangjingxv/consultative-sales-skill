@@ -1,6 +1,6 @@
 ---
 name: consultative-sales-communication
-description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2B relationship and sales assistant。围绕产品价值、真实需求和客户信任，帮助了解客户、拉近关系并推进合适的购买；用于客户话题、怎么回、怎么跟进、成交阻塞和 draft a reply。不替代配置、核价、合同或交付事实验证。"
+description: "中英文 ICT/B2B 客户关系与销售助手 / Chinese and English ICT and B2B relationship and sales assistant。围绕产品价值、真实需求和客户信任，帮助了解客户、拉近关系并推进合适的购买；用于 ICT 商机、客户话题、怎么回、怎么跟进、成交阻塞和 draft a reply。不替代配置、核价、合同、交付或发送系统。"
 ---
 
 # 客户关系与销售助手
@@ -84,12 +84,10 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 
 ## 按需读取
 
-- 客户背景、朋友圈话题、自然联系与私有客户记录：[customer-context.md](references/customer-context.md)
-- 听懂本轮意图、具体接话、双向表达与修复误解：[conversation-foundations.md](references/conversation-foundations.md)
+- 客户背景、朋友圈话题与自然联系：[customer-context.md](references/customer-context.md)；听懂本轮意图、具体接话与修复误解：[conversation-foundations.md](references/conversation-foundations.md)
 - ICT 参与方、采购阻塞、成交下一步和售后复购：[deal-progress.md](references/deal-progress.md)
 - 同口径方案、成本和业务价值表达：[value-comparison.md](references/value-comparison.md)
-- 原创精华、触发条件、停止线与反例：[essential-methods.md](references/essential-methods.md)
-- 价格、忙、固定供应商、无需求、无权限等顾虑：[objection-routing.md](references/objection-routing.md)
+- 原创精华、触发条件、停止线与反例：[essential-methods.md](references/essential-methods.md)；价格、忙、固定供应商、无需求、无权限等顾虑：[objection-routing.md](references/objection-routing.md)
 - 需求发现与低审讯感提问：[discovery-and-questioning.md](references/discovery-and-questioning.md)
 - 客户长段表达、强情绪或建议前确认：[listening-and-synthesis.md](references/listening-and-synthesis.md)
 - 多角色评估、内部推动与共同动作表：[decision-and-stakeholders.md](references/decision-and-stakeholders.md)
@@ -100,6 +98,8 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 幽默的分寸、关系维护、处成朋友与引导式销售：[humor-and-rapport.md](references/humor-and-rapport.md)、[relationship-first-selling.md](references/relationship-first-selling.md)
 - 微信短回复与单条分段草稿、电话、会议、投诉及会后纪要：[channel-playbooks.md](references/channel-playbooks.md)
 - ICT 技术和商业事实边界：[ict-sales-boundaries.md](references/ict-sales-boundaries.md)
+- 新询价、配置、核价、库存交期与渠道决策：[ict-project-playbook.md](references/ict-project-playbook.md)
+- 把 ICT 事实转成受控的 Agent 查询、草稿或人工复核：[agent-capabilities.md](references/agent-capabilities.md)
 - 中间商、渠道撮合、求购方与出货方两种身份：[broker-and-counterparty.md](references/broker-and-counterparty.md)
 - 含税、账期、发票、运费、交期与报价口径：[commercial-terms.md](references/commercial-terms.md)
 - 语音转文字、碎片消息、错别字与已读不回：[messaging-noise.md](references/messaging-noise.md)
@@ -137,4 +137,4 @@ description: "中英文 B2B 客户关系与销售助手 / Chinese and English B2
 - 是否能更短、更具体、更像真人说话？
 - 客户能否轻松拒绝、改期或提供真实信息？
 
-用户提供拟发送文案、批量话术或高风险商业表达时，可运行 `python scripts/message_lint.py --file /path/to/customer-message.txt`（中英文及混排，也可从标准输入读取）；输出规则及命中位置。接入 Solvra 等运行中 Agent 时，可先按 [relationship-judgment.md](references/relationship-judgment.md) 提供可观测状态并运行 `python scripts/response_contract.py`，形成 `draft / wait / review` 后再生成正文；固定静默秒数不等于客户已经说完。无命中或结构测试通过只表示约定状态一致，不代表事实、发送许可或真实销售效果已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。
+用户提供拟发送文案、批量话术或高风险商业表达时，可运行 `python scripts/message_lint.py --file /path/to/customer-message.txt`（中英文及混排，也可从标准输入读取）；输出规则及命中位置。接入 Solvra 等运行中 Agent 时，先按 [relationship-judgment.md](references/relationship-judgment.md) 判断时机，并按 [ict-project-playbook.md](references/ict-project-playbook.md) 冻结商机事实；随后运行 `python scripts/response_contract.py`，形成 `draft / wait / review` 和一个受控的 `next_agent_action`。真实查询是否可执行按 [agent-capabilities.md](references/agent-capabilities.md) 的授权与证据回流规则处理，生成正文前仍须经过事实门禁。固定静默秒数不等于客户已经说完。无命中或结构测试通过只表示约定状态一致，不代表事实、发送许可或真实销售效果已核实。核心回归案例见 [evaluation-cases.md](references/evaluation-cases.md)。

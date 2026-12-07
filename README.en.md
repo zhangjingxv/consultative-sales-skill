@@ -5,9 +5,21 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.16.1 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.0 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.0 focuses the package more sharply on **ICT opportunities**. It adds an
+[ICT project playbook](skills/consultative-sales-communication/languages/en/references/ict-project-playbook.md)
+and an [Agent capability contract](skills/consultative-sales-communication/languages/en/references/agent-capabilities.md).
+The Skill first freezes customer statements, buying path, roles, scenario, quantity, hard constraints,
+delivery target, service scope, and pending checks. `response_contract.py` then returns one of
+`draft / wait / review` plus one allowlisted Agent capability. The Skill does not query price,
+stock, compatibility, delivery, or contracts by itself, and it does not send messages. A real
+query needs current authority and an explicit scope; its result must return as evidence with
+source, observation date, validity, and scope. Future-dated, expired, out-of-scope, conflicting,
+or missing structured evidence blocks value presentation. Historical source material is used only
+to distill original methods; no source files, real customers, or private data are included.
 
 v1.16.1 fixes an over-conservative decision gap that could make Solvra silent when it should
 present value. A business turn now returns `allow_pitch=true` only when both the need and the
@@ -104,6 +116,8 @@ draft for a single message. [WeChat playbook](skills/consultative-sales-communic
 | [Customer context](skills/consultative-sales-communication/languages/en/references/customer-context.md) | Understand circumstances, concerns, and preferences; respond naturally to available facts, retain sources and dates, and avoid inferring buying intent from social posts |
 | [Understanding and trust](skills/consultative-sales-communication/languages/en/references/ethics-and-trust.md) | Listen and welcome correction, respect preferences, keep commitments and repair missed ones; familiarity does not establish trust |
 | [Deal progress](skills/consultative-sales-communication/languages/en/references/deal-progress.md) | Map ICT buying roles, define the present blocker and closure evidence, then ask for a concrete purchasing action |
+| [ICT project playbook](skills/consultative-sales-communication/languages/en/references/ict-project-playbook.md) | Freeze the facts, blockers, and next step in inquiry, configuration, quote, inventory/delivery, and multi-party channel work |
+| [Agent capability contract](skills/consultative-sales-communication/languages/en/references/agent-capabilities.md) | Turn project facts into an authorized query, draft, wait, or human review while separating facts, execution, and sending |
 | [Value comparison](skills/consultative-sales-communication/languages/en/references/value-comparison.md) | Align scope, use checkable cost formulas and explicit assumptions, and distinguish labor-cost equivalents from cash savings |
 
 These modules have Chinese counterparts in the same package. Selective reference
@@ -194,6 +208,11 @@ the language of your request, falling back to Chinese when unclear. Chinese and
 English M01–M26 rules and stop lines align within the same package. English
 references are loaded only for English tasks.
 
+For a running Agent such as Solvra, use this sequence: `judge timing → freeze ICT opportunity facts →
+request one bounded capability → return evidence → rerun the factual gate → draft or refuse →
+seek separate send authority and wait for a receipt`. A successful query is not accepted evidence,
+and a draft is not send permission; `send_authority` remains `unchanged`.
+
 Or describe the situation naturally:
 
 ```text
@@ -283,8 +302,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.16.1 `value.fit / allow_pitch` scenarios are reviewed in the
-[v1.16.1 behavioral review](tests/behavioral-review-1.16.1.md); v1.16.0 cross-turn
+The v1.17.0 ICT and Agent capability scenarios are reviewed in the
+[v1.17.0 behavioral review](tests/behavioral-review-1.17.0.md). The v1.16.1
+`value.fit / allow_pitch` scenarios appear in the [v1.16.1 behavioral review](tests/behavioral-review-1.16.1.md); v1.16.0 cross-turn
 responsibility and understanding-loop scenarios are in the
 [v1.16.0 behavioral review](tests/behavioral-review-1.16.0.md). The v1.15.0 timing and
 accountability scenarios are in the [v1.15.0 behavioral review](tests/behavioral-review-1.15.0.md). The earlier relationship

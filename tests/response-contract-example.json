@@ -4,40 +4,90 @@
   "more_parts_expected": false,
   "optional_reply_requested": false,
   "latest_request_supersedes": false,
-  "customer_asked_status": false,
+  "customer_asked_status": true,
   "feedback_due_reached": false,
   "turn_kind": "business",
-  "pending_dependency": {
-    "owner": "inventory",
-    "feedback_due": "2026-12-07 15:00",
-    "announced": true
-  },
+  "pending_dependencies": [
+    {
+      "job_id": "JOB-INVENTORY-SYNTH-01",
+      "kind": "inventory",
+      "owner": "inventory",
+      "feedback_due": "2026-12-07 15:00",
+      "announced": true,
+      "status": "pending",
+      "relevant_to_current_turn": true
+    },
+    {
+      "job_id": "JOB-TECH-SYNTH-01",
+      "kind": "technical",
+      "owner": "technical",
+      "feedback_due": "2026-12-08 12:00",
+      "announced": true,
+      "status": "pending",
+      "relevant_to_current_turn": false
+    }
+  ],
   "missing_decisive_fact": false,
   "next_action_needed": false,
+  "deal_context": {
+    "customer_ref": "CUSTOMER-SYNTH-01",
+    "deal_ref": "DEAL-SYNTH-01",
+    "stage": "technical_validation",
+    "purchase_path": "channel",
+    "roles": {
+      "user": "USER-SYNTH-01",
+      "technical": "TECH-SYNTH-01",
+      "buyer": "BUYER-SYNTH-01",
+      "payer": "unknown",
+      "acceptor": "unknown",
+      "decision_maker": "unknown"
+    }
+  },
+  "ict_need": {
+    "scenario": "inventory_delivery",
+    "workload": "2U dual-socket server",
+    "quantity": 2,
+    "hard_constraints": ["dual power", "existing rack depth"],
+    "delivery_target": "2026-12-08 10:00",
+    "service_scope": "delivery only",
+    "unknowns": ["current sellable stock", "split shipment"]
+  },
+  "as_of": "2026-12-07",
+  "evidence": [
+    {
+      "ref": "tech-spec:current-fit",
+      "kind": "technical",
+      "observed_on": "2026-12-05",
+      "valid_until": "2026-12-31",
+      "applies_to": "DEAL-SYNTH-01",
+      "status": "valid"
+    }
+  ],
   "customer_understanding": {
     "observed_customer_fact": "客户询问现有库存的反馈时间",
     "relationship_signal": "客户主动追问此前约定事项",
     "value": {
-      "status": "unknown",
-      "statement": "",
-      "fit": "unknown"
+      "status": "evidence",
+      "statement": "当前技术证据支持候选产品满足已确认的核心要求",
+      "evidence_refs": ["tech-spec:current-fit"],
+      "fit": "fit"
     },
     "need": {
       "status": "evidence",
-      "statement": "客户需要库存核实结果",
-      "evidence_refs": ["customer_message:2026-12-07#inventory-status"]
+      "statement": "客户需要两台满足现有部署限制的 2U 服务器",
+      "evidence_refs": ["customer-message:2026-12-07#inventory-status"]
     },
     "trust": {
       "status": "evidence",
       "statement": "此前已告知客户会核实库存",
-      "evidence_refs": ["outbound_message:2026-12-07#inventory-check"]
+      "evidence_refs": ["outbound-message:2026-12-07#inventory-check"]
     },
-    "unknowns": ["当前可售数量", "客户是否仍有同型号需求"],
+    "unknowns": ["当前可售数量", "能否拆批到货"],
     "conflicts": [],
     "next_relationship_action": "只报告已核实状态，不重复新的承诺",
     "memory_candidate": {
       "statement": "客户偏好按约定节点收到库存状态",
-      "source_ref": "customer_message:2026-12-07#inventory-status",
+      "source_ref": "customer-message:2026-12-07#inventory-status",
       "observed_on": "2026-12-07",
       "use_scope": "同一商机的后续库存更新",
       "valid_until": "2026-12-31",

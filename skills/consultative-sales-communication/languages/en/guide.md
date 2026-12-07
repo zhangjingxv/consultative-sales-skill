@@ -100,6 +100,8 @@ For service duties, personal topics and contact restrictions, use [follow-up pri
 - Friendship-first rapport and guided selling: [relationship-first-selling.md](references/relationship-first-selling.md)
 - Channel details: [channel-playbooks.md](references/channel-playbooks.md)
 - Technical/commercial claims: [ict-sales-boundaries.md](references/ict-sales-boundaries.md)
+- New inquiry, configuration, quote, inventory/delivery and channel decisions: [ict-project-playbook.md](references/ict-project-playbook.md)
+- Controlled Agent queries, drafts and human review from ICT facts: [agent-capabilities.md](references/agent-capabilities.md)
 - Brokers, channel matching and dual counterparty roles: [broker-and-counterparty.md](references/broker-and-counterparty.md)
 - Tax, payment terms, invoicing, freight and quote precision: [commercial-terms.md](references/commercial-terms.md)
 - Voice-to-text, fragmented messages, typos and read-but-silent: [messaging-noise.md](references/messaging-noise.md)
@@ -138,3 +140,9 @@ Automatic checks and model judgments are review aids, not proof of sales effecti
 For a draft, run `python scripts/message_lint.py --file /path/to/customer-message.txt`
 from the skill directory, or pass text through standard input. The checker supports Chinese,
 English and mixed text and reports matching spans. No findings does not verify the facts or authorize sending.
+
+For a running Agent such as Solvra, first judge timing with [relationship-judgment.md](references/relationship-judgment.md)
+and freeze the ICT opportunity state with [ict-project-playbook.md](references/ict-project-playbook.md).
+Then run `python scripts/response_contract.py` and use its one bounded `next_agent_action`.
+Apply the authority and evidence-return rules in [agent-capabilities.md](references/agent-capabilities.md)
+before any real query or customer-facing draft. A successful contract or query check does not prove facts or authorize sending.
