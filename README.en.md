@@ -5,9 +5,16 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.0 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.1 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.1 makes WeChat reply timing visible in the synthetic exchange table. Each example now
+states whether to reply now, wait for the current batch of messages, update at the agreed
+checkpoint, or close naturally. A new case combines a still-pending stock check with a new
+question that current evidence can answer: the current question gets a reply while the older
+pending responsibility remains tracked. This adds no fixed wait time, factual promise, or
+send authority.
 
 v1.17.0 focuses the package more sharply on **ICT opportunities**. It adds an
 [ICT project playbook](skills/consultative-sales-communication/languages/en/references/ict-project-playbook.md)
@@ -105,8 +112,9 @@ The language links above switch this GitHub documentation only. They do not save
 a language preference or change the skill's output language.
 
 The WeChat playbook covers when to reply, wait for the customer to finish,
-and follow up. It includes synthetic Chinese exchanges and a reusable multiline
-draft for a single message. [WeChat playbook](skills/consultative-sales-communication/references/channel-playbooks.md)
+and follow up. It includes synthetic Chinese exchanges with an explicit reply-timing
+column and a reusable multiline draft for a single message.
+[WeChat playbook](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 ## Main reference modules
 
@@ -302,8 +310,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.0 ICT and Agent capability scenarios are reviewed in the
-[v1.17.0 behavioral review](tests/behavioral-review-1.17.0.md). The v1.16.1
+The v1.17.1 WeChat reply-timing scenarios are reviewed in the
+[v1.17.1 behavioral review](tests/behavioral-review-1.17.1.md). The v1.17.0 ICT and Agent
+capability scenarios are reviewed in the [v1.17.0 behavioral review](tests/behavioral-review-1.17.0.md). The v1.16.1
 `value.fit / allow_pitch` scenarios appear in the [v1.16.1 behavioral review](tests/behavioral-review-1.16.1.md); v1.16.0 cross-turn
 responsibility and understanding-loop scenarios are in the
 [v1.16.0 behavioral review](tests/behavioral-review-1.16.0.md). The v1.15.0 timing and

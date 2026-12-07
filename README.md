@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.17.0：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.17.1：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.17.1 补齐微信回复契机的可执行对照：把“现在回、先等对方说完、按约更新、收住”逐项放进虚构来回表，并增加“旧库存核查仍待更新、客户同时提出一个当前有证据的新问题”案例。当前能答的问题现在答，旧待核责任继续保留；不引入固定等待秒数、事实承诺或发送授权。
 
 v1.17.0 把方向继续收紧到 **ICT 商机**：新增[ICT 项目推进手册](skills/consultative-sales-communication/references/ict-project-playbook.md)和[Agent 能力契约](skills/consultative-sales-communication/references/agent-capabilities.md)。客户原话、采购路径、六类角色、场景、数量、硬约束、交期、服务范围和待核事项先被冻结，再由 `response_contract.py` 选出 `draft / wait / review` 与九个白名单能力中的一个。Skill 不自行查价、库存、兼容性、交期或合同，也不发送消息；真实系统查询需要当前授权和明确 `scope`，结果必须回流为带来源、观察日期、有效期和适用范围的证据。未来日期、过期、越范围、冲突或缺少结构化证据都会阻断价值表达。历史资料仍只提炼原创方法，不收录原文件、真实客户或私有资料。
 
@@ -24,7 +26,7 @@ v1.11 补的是**同一单里的记忆**：客户先报的型号、台数、容�
 
 v1.10 起补齐渠道生意的四种现实：**中间商的双边身份**（求购方与出货方都是对手方，价格、数量、身份只对产生它的那一方说）、**商务条款口径**（含税/未税、专票、运费、账期、交期、有效期，六项不闭合不报准数）、**消息噪声**（语音转文字的错字与数字、分条发送与改口、已读不回不等于意向）、**第一次接触**（先有依据再开口、三句话结构、被当成广告时按字面收手）。相关规则同时进入发送前检查。
 
-微信短回复覆盖催交期、补数量、供方报货、熟客闲聊和致谢。手册也说明什么时候接话、什么时候等对方说完、什么时候按约反馈，并提供虚构对照和单条分段草稿。[微信短回复手册](skills/consultative-sales-communication/references/channel-playbooks.md)
+微信短回复覆盖催交期、补数量、供方报货、熟客闲聊和致谢。手册也说明什么时候接话、什么时候等对方说完、什么时候按约反馈，并提供带“回复契机”列的虚构对照和单条分段草稿。[微信短回复手册](skills/consultative-sales-communication/references/channel-playbooks.md)
 
 面向 B2B 与项目型销售，帮助你成为理解客户、值得长期信赖的合作伙伴，让合适的产品匹配真实需求。
 
@@ -174,6 +176,6 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮 ICT 与 Agent 能力的虚构案例复核见 [v1.17.0](tests/behavioral-review-1.17.0.md)；`value.fit / allow_pitch` 见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮微信回复契机的虚构对照见 [v1.17.1](tests/behavioral-review-1.17.1.md)；ICT 与 Agent 能力见 [v1.17.0](tests/behavioral-review-1.17.0.md)，`value.fit / allow_pitch` 见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

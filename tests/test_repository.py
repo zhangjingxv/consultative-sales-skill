@@ -73,7 +73,12 @@ class RepositoryTests(unittest.TestCase):
             "先等这一轮说完",
             "省下重复的「我查一下」",
             "纯致谢可收住",
+            "主动再联系以约定、相关新依据或必要的服务更新为触发",
             "### 虚构微信来回对照",
+            "不表示固定等待秒数",
+            "| 对方来话与背景 | 回复契机 | 容易写偏的回法 | 可用草稿 |",
+            "旧库存核查仍在",
+            "现在回答双电源；旧库存结果留到约定节点更新",
             "### 单条分段草稿",
             "换行属于正文",
             "多个微信气泡会产生多次发送",
@@ -87,6 +92,7 @@ class RepositoryTests(unittest.TestCase):
             "收到，X24-2U 这批含税单价多少？",
             "爬完一趟腿都软了，今天好好歇歇",
             "不客气哈",
+            "X24-2U 可以配双电源；库存还在核，约定时间前给您准信",
         ):
             with self.subTest(short_reply=short_reply):
                 self.assertIn(short_reply, playbook)
