@@ -2,7 +2,9 @@
 
 [中文](README.md) | [English](README.en.md)
 
-**v1.17.3：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+**v1.17.4：一个 Skill 包，同时支持中文和英文。** 顶部链接切换 GitHub 说明文档；不会保存语言偏好，也不会改变 Skill 的实际输出语言。
+
+v1.17.4 补齐回复契机的拒绝范围执行：客户拒绝新的销售推荐但仍问当前订单、交付或售后时，停掉新推进，只承接已有责任；没有当前问题或已核实的服务义务时自然收住。关系交流、社交交流和只致谢的草稿轮次不再被调用方请求的报价、库存等查询能力覆盖；对方仍在连续补充时继续优先等待。新增状态回归和一组双语虚构复核，不改变事实门禁、消息长度偏好、多气泡边界或发送授权。
 
 v1.17.3 修复回复契机的执行缺口：客户说“谢谢，另外……”时，如果同一句里有清楚的新请求、决定下一步所需的事实缺口或明确下一动作，不再按纯致谢收住，而是继续走当前业务分支；只有没有实质新事项或服务义务时才自然收住。新增三类状态回归和一组双语虚构复核，不增加调用字段，不改变事实门禁、消息长度偏好、多气泡边界或发送授权。
 
@@ -180,6 +182,6 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 校验覆盖包结构、链接、双语规则与判定口径、安装迁移、文案风险检查和 `draft / wait / review` 行为契约。测试通过不证明所有模型回答正确或真实销售效果。
 
-本轮致谢夹带新问题的执行契约复核见 [v1.17.3](tests/behavioral-review-1.17.3.md)；回复时机压缩核心见 [v1.17.2](tests/behavioral-review-1.17.2.md)；微信短回复完整对照见 [v1.17.1](tests/behavioral-review-1.17.1.md)；ICT 与 Agent 能力见 [v1.17.0](tests/behavioral-review-1.17.0.md)，`value.fit / allow_pitch` 见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
+本轮拒绝范围、当前履约与查询边界复核见 [v1.17.4](tests/behavioral-review-1.17.4.md)；致谢夹带新问题的执行契约复核见 [v1.17.3](tests/behavioral-review-1.17.3.md)；回复时机压缩核心见 [v1.17.2](tests/behavioral-review-1.17.2.md)；微信短回复完整对照见 [v1.17.1](tests/behavioral-review-1.17.1.md)；ICT 与 Agent 能力见 [v1.17.0](tests/behavioral-review-1.17.0.md)，`value.fit / allow_pitch` 见 [v1.16.1](tests/behavioral-review-1.16.1.md)，跨轮责任与理解闭环见 [v1.16.0](tests/behavioral-review-1.16.0.md)。时机与责任门复核见 [v1.15.0](tests/behavioral-review-1.15.0.md)，关系判断历史复核见 [v1.14.0](tests/behavioral-review-1.14.0.md)，其他历史行为抽查见 [v1.8.0](tests/behavioral-review-1.8.0.md)、[v1.7.0](tests/behavioral-review-1.7.0.md)、[v1.6.0](tests/behavioral-review-1.6.0.md) 和 [v1.5.0](tests/behavioral-review-1.5.0.md)。
 
 贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。

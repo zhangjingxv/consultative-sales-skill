@@ -91,6 +91,12 @@ DEPENDENCY_CAPABILITIES = {
     "inventory": "request_inventory_check",
     "logistics": "request_logistics_check",
 }
+RELATIONSHIP_ONLY_MODES = {
+    "relationship_connection",
+    "social_only",
+    "acknowledgement_close",
+}
+BUSINESS_DRAFT_MODES = {"business_progress", "clarify_one_blocker"}
 CAPABILITY_EVIDENCE = {
     "request_technical_verification": [
         "exact_model_or_configuration",
@@ -733,8 +739,11 @@ def _default_capability(
     if mode == "human_review":
         return "human_review", "a fact, scope, evidence or authority conflict needs a person"
 
+    if mode in RELATIONSHIP_ONLY_MODES:
+        return "draft_customer_message", "this mode answers the current turn without a sales query"
+
     if dependency is not None:
-        dependency_kind = dependency.get("kind")
+        dependency_kind = dependency.get("kind") or dependency.get("owner")
         if dependency_kind in DEPENDENCY_CAPABILITIES and (
             feedback_due_reached or customer_asked_status
         ):
@@ -797,6 +806,7 @@ def _agent_action(
         or (
             requested["capability"] in QUERY_CAPABILITIES
             and result["solvra_decision"] == "draft"
+            and result["mode"] in BUSINESS_DRAFT_MODES
         )
     )
     if requested is not None and requested_is_safe:
@@ -896,7 +906,12 @@ def normalize_decision(state: dict[str, Any]) -> dict[str, Any]:
     effective_state["pending_dependency"] = dependency
     effective_state.pop("pending_dependencies", None)
 
-    result = _normalize_turn_decision(effective_state, understanding)
+    result = _normalize_turn_decision(
+        effective_state,
+        understanding,
+        ict_need=ict_need,
+        deal_context=deal_context,
+    )
     result["customer_understanding"] = understanding
     result["deal_context"] = deal_context
     result["ict_need"] = ict_need
@@ -918,7 +933,11 @@ def normalize_decision(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _normalize_turn_decision(
-    state: dict[str, Any], understanding: dict[str, Any]
+    state: dict[str, Any],
+    understanding: dict[str, Any],
+    *,
+    ict_need: dict[str, Any],
+    deal_context: dict[str, Any],
 ) -> dict[str, Any]:
     """Return one internal decision from explicit, observable conversation state.
 
@@ -966,28 +985,6 @@ def _normalize_turn_decision(
             reason="object, fact, scope or authority conflict",
         )
 
-    if customer_refused:
-        if dependency_conflict_owner is not None:
-            return _result(
-                timing="human_review",
-                mode="human_review",
-                solvra_decision="review",
-                allow_customer_draft=False,
-                next_step_count=0,
-                handoff_owner=dependency_conflict_owner,
-                reason=dependency_conflict_reason or "pending verification is inconsistent",
-            )
-        return _result(
-            timing="close_no_reply",
-            mode="acknowledgement_close",
-            solvra_decision="wait",
-            allow_customer_draft=False,
-            next_step_count=0,
-            handoff_owner=dependency_owner,
-            handoff_due=dependency_due,
-            reason="the current sales push is refused",
-        )
-
     if more_parts_expected:
         if dependency_conflict_owner is not None:
             return _result(
@@ -1008,6 +1005,48 @@ def _normalize_turn_decision(
             handoff_owner=dependency_owner,
             handoff_due=dependency_due,
             reason="the customer announced additional material for this turn",
+        )
+
+    service_scope = (
+        ict_need["scenario"] in {"service_delivery", "after_sales"}
+        or deal_context["stage"] in {"delivery", "after_sales"}
+    )
+    current_service_obligation = (
+        kind == "business"
+        and (
+            customer_asked_status
+            or feedback_due_reached
+            or (
+                service_scope
+                and (
+                    latest_request_supersedes
+                    or missing_decisive_fact
+                    or next_action_needed
+                )
+            )
+        )
+    )
+
+    if customer_refused and not current_service_obligation:
+        if dependency_conflict_owner is not None:
+            return _result(
+                timing="human_review",
+                mode="human_review",
+                solvra_decision="review",
+                allow_customer_draft=False,
+                next_step_count=0,
+                handoff_owner=dependency_conflict_owner,
+                reason=dependency_conflict_reason or "pending verification is inconsistent",
+            )
+        return _result(
+            timing="close_no_reply",
+            mode="acknowledgement_close",
+            solvra_decision="wait",
+            allow_customer_draft=False,
+            next_step_count=0,
+            handoff_owner=dependency_owner,
+            handoff_due=dependency_due,
+            reason="the current sales push is refused",
         )
 
     status_or_checkpoint_due = customer_asked_status or feedback_due_reached

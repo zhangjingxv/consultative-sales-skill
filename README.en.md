@@ -5,9 +5,18 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.3 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.4 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.4 closes a reply-timing and refusal-scope execution gap. When a customer rejects a
+new sales pitch but still asks about the current order, delivery, or service, the new pitch
+stops and only the existing obligation continues. If no current issue or verified service
+obligation remains, the turn closes naturally. Relationship, social, and acknowledgement-only
+draft turns can no longer be overridden by caller-requested quote or stock queries, and
+announced additions still take precedence. State regressions and a bilingual synthetic review
+were added without changing factual gates, message-length preferences, multi-bubble boundaries,
+or send authority.
 
 v1.17.3 fixes an execution gap in reply timing. When a customer says “thanks, and also …”,
 a clear new request, a decisive fact gap, or a concrete next action must continue through the
@@ -325,8 +334,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.3 acknowledgement execution contract is reviewed in the
-[v1.17.3 behavioral review](tests/behavioral-review-1.17.3.md); the v1.17.2 compressed-core
+The v1.17.4 refusal-scope and current-obligation execution contract is reviewed in the
+[v1.17.4 behavioral review](tests/behavioral-review-1.17.4.md); the v1.17.3 acknowledgement
+execution contract is reviewed in the [v1.17.3 behavioral review](tests/behavioral-review-1.17.3.md); the v1.17.2 compressed-core
 and reply-timing scenarios are in the
 [v1.17.2 behavioral review](tests/behavioral-review-1.17.2.md); the fuller WeChat exchange
 table is in the [v1.17.1 behavioral review](tests/behavioral-review-1.17.1.md). The v1.17.0 ICT and Agent

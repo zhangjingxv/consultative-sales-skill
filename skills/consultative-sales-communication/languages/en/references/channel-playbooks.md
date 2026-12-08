@@ -24,6 +24,9 @@ obsolete fragments separately. If several independent new questions arrive, hand
 the one that most affects the next step and say when the others will be updated.
 Use [follow-up priority](follow-up-and-pipeline.md) for outbound
 follow-up based on an agreement, relevant new evidence, or a service obligation.
+If the customer rejects another sales pitch but still asks about the current order,
+delivery, or service, stop the new pitch and address only that existing obligation.
+When there is no current issue or verified service obligation, the turn may close.
 
 One sentence may suffice. A natural line break can separate thoughts inside
 the same draft. Preserve exact model, price, quantity and time details. Keep

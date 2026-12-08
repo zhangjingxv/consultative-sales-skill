@@ -74,6 +74,7 @@ class RepositoryTests(unittest.TestCase):
             "省下重复的「我查一下」",
             "纯致谢可收住",
             "主动再联系以约定、相关新依据或必要的服务更新为触发",
+            "拒绝新的推荐，不等于拒绝当前履约",
             "### 虚构微信来回对照",
             "不表示固定等待秒数",
             "| 对方来话与背景 | 回复契机 | 容易写偏的回法 | 可用草稿 |",
@@ -93,6 +94,7 @@ class RepositoryTests(unittest.TestCase):
             "爬完一趟腿都软了，今天好好歇歇",
             "不客气哈",
             "X24-2U 可以配双电源；库存还在核，约定时间前给您准信",
+            "新推荐先不说了，上周那台 X24-2U 我继续核配送，17:00 前给您准信",
         ):
             with self.subTest(short_reply=short_reply):
                 self.assertIn(short_reply, playbook)

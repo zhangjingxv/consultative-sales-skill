@@ -157,6 +157,53 @@ class ResponseContractTests(unittest.TestCase):
                 self.assertEqual(result["mode"], mode)
                 self.assertFalse(result["allow_pitch"])
                 self.assertEqual(result["next_step_count"], 0)
+                self.assertEqual(
+                    result["next_agent_action"]["capability"], "draft_customer_message"
+                )
+
+    def test_non_sales_modes_override_requested_or_implied_query_capabilities(self) -> None:
+        cases = (
+            ("relationship", "relationship_connection", {}),
+            ("social", "social_only", {}),
+            (
+                "acknowledgement",
+                "acknowledgement_close",
+                {"optional_reply_requested": True},
+            ),
+        )
+        for kind, mode, mode_state in cases:
+            for capability in sorted(contract.QUERY_CAPABILITIES):
+                with self.subTest(kind=kind, capability=capability, source="requested"):
+                    result = contract.normalize_decision(
+                        business_state(
+                            turn_kind=kind,
+                            **mode_state,
+                            agent_request={
+                                "capability": capability,
+                                "scope": "DEAL-SYNTH-NON-SALES",
+                            },
+                        )
+                    )
+                    self.assertEqual(result["mode"], mode)
+                    self.assertEqual(result["solvra_decision"], "draft")
+                    self.assertEqual(
+                        result["next_agent_action"]["capability"],
+                        "draft_customer_message",
+                    )
+                    self.assertFalse(result["next_agent_action"]["authorization_required"])
+
+            with self.subTest(kind=kind, capability="request_quote_check", source="implied"):
+                result = contract.normalize_decision(
+                    business_state(
+                        turn_kind=kind,
+                        **mode_state,
+                        ict_need={"scenario": "quote", "quantity": 2},
+                    )
+                )
+                self.assertEqual(result["mode"], mode)
+                self.assertEqual(
+                    result["next_agent_action"]["capability"], "draft_customer_message"
+                )
 
     def test_old_pending_check_does_not_suppress_relationship_or_social_turns(self) -> None:
         pending = {
@@ -502,6 +549,73 @@ class ResponseContractTests(unittest.TestCase):
         )
         self.assertEqual(result["solvra_decision"], "review")
         self.assertEqual(result["handoff_owner"], "account_owner")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_refusal_does_not_erase_a_current_status_obligation(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_refused=True,
+                customer_asked_status=True,
+                pending_dependency={
+                    "owner": "logistics",
+                    "feedback_due": "today 17:00",
+                    "announced": True,
+                },
+            )
+        )
+        self.assertEqual(result["mode"], "business_progress")
+        self.assertEqual(result["solvra_decision"], "draft")
+        self.assertTrue(result["allow_customer_draft"])
+        self.assertEqual(result["handoff_owner"], "logistics")
+        self.assertEqual(
+            result["next_agent_action"]["capability"], "request_logistics_check"
+        )
+
+    def test_refusal_does_not_erase_a_current_service_issue(self) -> None:
+        cases = (
+            (
+                business_state(
+                    customer_refused=True,
+                    latest_request_supersedes=True,
+                    deal_context={"stage": "after_sales"},
+                ),
+                "business_progress",
+            ),
+            (
+                business_state(
+                    customer_refused=True,
+                    missing_decisive_fact=True,
+                    action_owner="customer",
+                    ict_need={"scenario": "service_delivery"},
+                ),
+                "clarify_one_blocker",
+            ),
+        )
+        for state, mode in cases:
+            with self.subTest(mode=mode):
+                result = contract.normalize_decision(state)
+                self.assertEqual(result["mode"], mode)
+                self.assertEqual(result["solvra_decision"], "draft")
+                self.assertTrue(result["allow_customer_draft"])
+
+    def test_more_parts_expected_outranks_a_refusal_while_the_turn_is_incomplete(self) -> None:
+        result = contract.normalize_decision(
+            business_state(customer_refused=True, more_parts_expected=True)
+        )
+        self.assertEqual(result["timing"], "wait_for_more_parts")
+        self.assertEqual(result["solvra_decision"], "wait")
+        self.assertFalse(result["allow_customer_draft"])
+
+    def test_refusal_without_a_current_obligation_still_closes_the_sales_push(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                customer_refused=True,
+                missing_decisive_fact=True,
+                action_owner="customer",
+            )
+        )
+        self.assertEqual(result["mode"], "acknowledgement_close")
+        self.assertEqual(result["solvra_decision"], "wait")
         self.assertFalse(result["allow_customer_draft"])
 
     def test_pure_acknowledgement_closes_without_a_draft(self) -> None:
