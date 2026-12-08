@@ -5,9 +5,17 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.1 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.2 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.2 adds reply timing to the compressed core intended for one-shot injection into a
+running Agent. Clear new questions get a prompt reply; announced additional details are
+waited for; urgent stock or delivery chases acknowledge the deadline and go to someone who
+can verify them; an acknowledged check with no new progress is not repeated; a pure
+thank-you may close; and outbound follow-up needs a due agreement, relevant new evidence,
+or a service obligation. Bilingual synthetic checks were added without changing factual
+gates, message-length preferences, or send authority.
 
 v1.17.1 makes WeChat reply timing visible in the synthetic exchange table. Each example now
 states whether to reply now, wait for the current batch of messages, update at the agreed
@@ -310,8 +318,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.1 WeChat reply-timing scenarios are reviewed in the
-[v1.17.1 behavioral review](tests/behavioral-review-1.17.1.md). The v1.17.0 ICT and Agent
+The v1.17.2 compressed-core and reply-timing scenarios are reviewed in the
+[v1.17.2 behavioral review](tests/behavioral-review-1.17.2.md); the fuller WeChat exchange
+table is in the [v1.17.1 behavioral review](tests/behavioral-review-1.17.1.md). The v1.17.0 ICT and Agent
 capability scenarios are reviewed in the [v1.17.0 behavioral review](tests/behavioral-review-1.17.0.md). The v1.16.1
 `value.fit / allow_pitch` scenarios appear in the [v1.16.1 behavioral review](tests/behavioral-review-1.16.1.md); v1.16.0 cross-turn
 responsibility and understanding-loop scenarios are in the

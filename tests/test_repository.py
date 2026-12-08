@@ -97,6 +97,36 @@ class RepositoryTests(unittest.TestCase):
             with self.subTest(short_reply=short_reply):
                 self.assertIn(short_reply, playbook)
 
+    def test_compressed_agent_core_preserves_wechat_timing(self) -> None:
+        chinese = (SKILL / "references" / "distilled-core.md").read_text(encoding="utf-8")
+        english = (
+            SKILL / "languages" / "en" / "references" / "distilled-core.md"
+        ).read_text(encoding="utf-8")
+
+        for required in (
+            "## 回复契机：先判断窗口，再写字",
+            "新问题尽快答",
+            "连续补充先等齐",
+            "急催库存或交期先接住",
+            "答过且无新进展不重复",
+            "纯致谢可以自然收住",
+            "已达约定、相关新依据或必要的服务更新",
+        ):
+            with self.subTest(language="zh", required=required):
+                self.assertIn(required, chinese)
+
+        for required in (
+            "## Reply timing: choose the window before the words",
+            "Answer a clear new question promptly",
+            "Wait when the person is still adding details",
+            "Acknowledge urgent stock or delivery chases first",
+            "Do not repeat a check that has no new progress",
+            "A pure thank-you may close naturally",
+            "an agreement that is due, relevant new evidence, or a required service update",
+        ):
+            with self.subTest(language="en", required=required):
+                self.assertIn(required, english)
+
     def test_dependency_free_skill_validator(self) -> None:
         script = ROOT / "scripts" / "validate_skill.py"
         spec = importlib.util.spec_from_file_location("validate_skill", script)
