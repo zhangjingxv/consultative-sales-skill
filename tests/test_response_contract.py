@@ -623,6 +623,24 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(result["solvra_decision"], "wait")
         self.assertFalse(result["allow_customer_draft"])
         self.assertEqual(result["next_step_count"], 0)
+        action = result["next_agent_action"]
+        self.assertEqual(action["capability"], "wait")
+        self.assertTrue(action["operation_allowed"])
+        self.assertFalse(action["authorization_required"])
+
+    def test_pure_acknowledgement_overrides_a_requested_draft(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="acknowledgement",
+                agent_request={
+                    "capability": "draft_customer_message",
+                    "scope": "DEAL-SYNTH-ACK",
+                },
+            )
+        )
+        self.assertEqual(result["solvra_decision"], "wait")
+        self.assertEqual(result["next_agent_action"]["capability"], "wait")
+        self.assertTrue(result["next_agent_action"]["operation_allowed"])
 
     def test_pure_acknowledgement_closes_even_while_another_check_is_pending(self) -> None:
         result = contract.normalize_decision(
@@ -669,6 +687,9 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(result["mode"], "acknowledgement_close")
         self.assertEqual(result["solvra_decision"], "draft")
         self.assertEqual(result["next_step_count"], 0)
+        self.assertEqual(
+            result["next_agent_action"]["capability"], "draft_customer_message"
+        )
 
     def test_acknowledgement_with_a_new_request_answers_the_new_request(self) -> None:
         result = contract.normalize_decision(

@@ -98,7 +98,11 @@ customer_understanding:
     statement: 理解内容
     evidence_refs: 证据来源；status=evidence 时不可为空
     fit: fit | partial | mismatch | unknown
-  need | trust:
+  need:
+    status: evidence | hypothesis | unknown | conflict
+    statement: 理解内容
+    evidence_refs: 证据来源；status=evidence 时不可为空
+  trust:
     status: evidence | hypothesis | unknown | conflict
     statement: 理解内容
     evidence_refs: 证据来源；status=evidence 时不可为空

@@ -154,7 +154,7 @@ mode: business_progress | relationship_connection | social_only |
       acknowledgement_close | clarify_one_blocker | wait_for_customer | human_review
 allow_customer_draft: true | false
 allow_pitch: true | false
-next_step_count: zero | one
+next_step_count: 0 | 1
 handoff_owner: inventory | logistics | commercial | technical | account_owner | null
 handoff_due: agreed feedback time or null
 customer_understanding:
@@ -165,7 +165,11 @@ customer_understanding:
     statement: the current understanding
     evidence_refs: required when status=evidence
     fit: fit | partial | mismatch | unknown
-  need | trust:
+  need:
+    status: evidence | hypothesis | unknown | conflict
+    statement: the current understanding
+    evidence_refs: required when status=evidence
+  trust:
     status: evidence | hypothesis | unknown | conflict
     statement: the current understanding
     evidence_refs: required when status=evidence

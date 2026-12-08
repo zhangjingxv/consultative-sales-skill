@@ -5,9 +5,17 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.4 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.5 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.5 fixes reply-contract consistency. When a pure acknowledgement or a closed sales
+push produces no customer draft, `next_agent_action` now returns `wait` instead of labelling
+the unexecuted close as a draft. The English schema uses integer `next_step_count: 0 | 1` to
+match the actual output, and both language guides now present `need` and `trust` as separate
+fields. A regression also confirms that a requested draft cannot reopen an acknowledgement
+that has no actionable issue. Existing WeChat timing, factual gates, message-length
+preferences, multi-bubble boundaries, and send authority are unchanged.
 
 v1.17.4 closes a reply-timing and refusal-scope execution gap. When a customer rejects a
 new sales pitch but still asks about the current order, delivery, or service, the new pitch
@@ -334,7 +342,8 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.4 refusal-scope and current-obligation execution contract is reviewed in the
+The v1.17.5 pure-acknowledgement close and schema consistency contract is reviewed in the
+[v1.17.5 behavioral review](tests/behavioral-review-1.17.5.md); the v1.17.4 refusal-scope and current-obligation execution contract is reviewed in the
 [v1.17.4 behavioral review](tests/behavioral-review-1.17.4.md); the v1.17.3 acknowledgement
 execution contract is reviewed in the [v1.17.3 behavioral review](tests/behavioral-review-1.17.3.md); the v1.17.2 compressed-core
 and reply-timing scenarios are in the

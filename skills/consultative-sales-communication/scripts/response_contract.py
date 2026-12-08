@@ -91,11 +91,6 @@ DEPENDENCY_CAPABILITIES = {
     "inventory": "request_inventory_check",
     "logistics": "request_logistics_check",
 }
-RELATIONSHIP_ONLY_MODES = {
-    "relationship_connection",
-    "social_only",
-    "acknowledgement_close",
-}
 BUSINESS_DRAFT_MODES = {"business_progress", "clarify_one_blocker"}
 CAPABILITY_EVIDENCE = {
     "request_technical_verification": [
@@ -739,8 +734,16 @@ def _default_capability(
     if mode == "human_review":
         return "human_review", "a fact, scope, evidence or authority conflict needs a person"
 
-    if mode in RELATIONSHIP_ONLY_MODES:
+    if mode in {"relationship_connection", "social_only"}:
         return "draft_customer_message", "this mode answers the current turn without a sales query"
+
+    if mode == "acknowledgement_close":
+        if allow_customer_draft:
+            return (
+                "draft_customer_message",
+                "the caller requested a bounded acknowledgement without a sales query",
+            )
+        return "wait", "the acknowledgement closes without a customer draft"
 
     if dependency is not None:
         dependency_kind = dependency.get("kind") or dependency.get("owner")
