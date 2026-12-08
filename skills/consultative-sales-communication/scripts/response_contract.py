@@ -1077,7 +1077,17 @@ def _normalize_turn_decision(
             reason="answer the current relationship or social turn without a sales pivot",
         )
 
-    if kind == "acknowledgement" and not optional_reply_requested:
+    has_current_business_issue = (
+        latest_request_supersedes
+        or missing_decisive_fact
+        or next_action_needed
+    )
+
+    if (
+        kind == "acknowledgement"
+        and not optional_reply_requested
+        and not has_current_business_issue
+    ):
         return _result(
             timing="close_no_reply",
             mode="acknowledgement_close",
@@ -1089,7 +1099,7 @@ def _normalize_turn_decision(
             reason="pure acknowledgement with no new issue or obligation",
         )
 
-    if kind == "acknowledgement":
+    if kind == "acknowledgement" and not has_current_business_issue:
         return _result(
             timing="send_now",
             mode="acknowledgement_close",

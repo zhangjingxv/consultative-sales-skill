@@ -556,6 +556,41 @@ class ResponseContractTests(unittest.TestCase):
         self.assertEqual(result["solvra_decision"], "draft")
         self.assertEqual(result["next_step_count"], 0)
 
+    def test_acknowledgement_with_a_new_request_answers_the_new_request(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="acknowledgement",
+                latest_request_supersedes=True,
+            )
+        )
+        self.assertEqual(result["mode"], "business_progress")
+        self.assertEqual(result["solvra_decision"], "draft")
+        self.assertTrue(result["allow_customer_draft"])
+
+    def test_acknowledgement_with_a_decisive_gap_asks_one_question(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="acknowledgement",
+                missing_decisive_fact=True,
+                action_owner="customer",
+            )
+        )
+        self.assertEqual(result["mode"], "clarify_one_blocker")
+        self.assertEqual(result["solvra_decision"], "draft")
+        self.assertEqual(result["next_step_count"], 1)
+
+    def test_acknowledgement_with_a_business_next_step_continues(self) -> None:
+        result = contract.normalize_decision(
+            business_state(
+                turn_kind="acknowledgement",
+                next_action_needed=True,
+                action_owner="self",
+            )
+        )
+        self.assertEqual(result["mode"], "business_progress")
+        self.assertEqual(result["solvra_decision"], "draft")
+        self.assertEqual(result["next_step_count"], 1)
+
     def test_new_business_request_is_not_suppressed_by_an_old_pending_check(self) -> None:
         result = contract.normalize_decision(
             business_state(

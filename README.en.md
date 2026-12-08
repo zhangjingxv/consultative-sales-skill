@@ -5,9 +5,16 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.2 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.3 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.3 fixes an execution gap in reply timing. When a customer says “thanks, and also …”,
+a clear new request, a decisive fact gap, or a concrete next action must continue through the
+current business branch instead of closing as a pure acknowledgement. A thank-you closes only
+when no substantive new issue or service obligation remains. Three state regressions and one
+bilingual synthetic review were added without new input fields or changes to factual gates,
+message-length preferences, multi-bubble boundaries, or send authority.
 
 v1.17.2 adds reply timing to the compressed core intended for one-shot injection into a
 running Agent. Clear new questions get a prompt reply; announced additional details are
@@ -318,7 +325,9 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.2 compressed-core and reply-timing scenarios are reviewed in the
+The v1.17.3 acknowledgement execution contract is reviewed in the
+[v1.17.3 behavioral review](tests/behavioral-review-1.17.3.md); the v1.17.2 compressed-core
+and reply-timing scenarios are in the
 [v1.17.2 behavioral review](tests/behavioral-review-1.17.2.md); the fuller WeChat exchange
 table is in the [v1.17.1 behavioral review](tests/behavioral-review-1.17.1.md). The v1.17.0 ICT and Agent
 capability scenarios are reviewed in the [v1.17.0 behavioral review](tests/behavioral-review-1.17.0.md). The v1.16.1
