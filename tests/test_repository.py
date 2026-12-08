@@ -67,10 +67,15 @@ class RepositoryTests(unittest.TestCase):
 
     def test_wechat_short_reply_method_and_timing_guards(self) -> None:
         playbook = (SKILL / "references" / "channel-playbooks.md").read_text(encoding="utf-8")
+        english_playbook = (
+            SKILL / "languages" / "en" / "references" / "channel-playbooks.md"
+        ).read_text(encoding="utf-8")
         for required in (
             "### 回复契机",
             "有明确的新问题，尽快回应",
             "先等这一轮说完",
+            "补充与急事同时出现时，先分轻重",
+            "先承接当前能确定的部分",
             "省下重复的「我查一下」",
             "纯致谢可收住",
             "主动再联系以约定、相关新依据或必要的服务更新为触发",
@@ -80,6 +85,8 @@ class RepositoryTests(unittest.TestCase):
             "| 对方来话与背景 | 回复契机 | 容易写偏的回法 | 可用草稿 |",
             "旧库存核查仍在",
             "现在回答双电源；旧库存结果留到约定节点更新",
+            "明早10点这个时限我先核；配置您补完后我一起对",
+            "19点前我给您库存这边的明确进展",
             "### 单条分段草稿",
             "换行属于正文",
             "多个微信气泡会产生多次发送",
@@ -98,6 +105,15 @@ class RepositoryTests(unittest.TestCase):
         ):
             with self.subTest(short_reply=short_reply):
                 self.assertIn(short_reply, playbook)
+
+        for required in (
+            "When those signals overlap, distinguish an unfinished explanation from an urgent",
+            "no time-bound risk",
+            "acknowledge that part now",
+            "Do not answer the unfinished additions speculatively",
+        ):
+            with self.subTest(language="en", required=required):
+                self.assertIn(required, english_playbook)
 
     def test_compressed_agent_core_preserves_wechat_timing(self) -> None:
         chinese = (SKILL / "references" / "distilled-core.md").read_text(encoding="utf-8")

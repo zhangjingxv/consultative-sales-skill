@@ -5,9 +5,17 @@
 Become a partner who understands the customer and earns lasting trust, matching suitable products to real needs.
 This bilingual B2B sales assistant works with Codex and other runtimes that support `SKILL.md` packages.
 
-**v1.17.5 — One skill, Chinese and English.** The unified package includes 26 operational
+**v1.17.6 — One skill, Chinese and English.** The unified package includes 26 operational
 judgment rules with triggers, stop lines and counterexamples. They are communication
 guidance, not claims of guaranteed conversion or psychological laws.
+
+v1.17.6 adds precedence when reply-timing signals overlap. If the customer is still
+adding details on the same matter and no immediate time-bound risk is clear, wait for
+the complete turn and answer once. If an urgent chase or due obligation is already
+clear, acknowledge the part that is known now and fold the remaining details into the
+later update. Two synthetic WeChat checks cover an urgent deadline with unfinished
+configuration and a thank-you carrying an agreed checkpoint. Factual gates, single-draft
+segmentation, multi-bubble authorization, and send authority are unchanged.
 
 v1.17.5 fixes reply-contract consistency. When a pure acknowledgement or a closed sales
 push produces no customer draft, `next_agent_action` now returns `wait` instead of labelling
@@ -342,7 +350,8 @@ python3 skills/consultative-sales-communication/scripts/response_contract.py < t
 
 The local release process additionally runs the official Codex `quick_validate.py` script when it is available.
 
-The v1.17.5 pure-acknowledgement close and schema consistency contract is reviewed in the
+The v1.17.6 reply-timing precedence contract is reviewed in the
+[v1.17.6 behavioral review](tests/behavioral-review-1.17.6.md); the v1.17.5 pure-acknowledgement close and schema consistency contract is reviewed in the
 [v1.17.5 behavioral review](tests/behavioral-review-1.17.5.md); the v1.17.4 refusal-scope and current-obligation execution contract is reviewed in the
 [v1.17.4 behavioral review](tests/behavioral-review-1.17.4.md); the v1.17.3 acknowledgement
 execution contract is reviewed in the [v1.17.3 behavioral review](tests/behavioral-review-1.17.3.md); the v1.17.2 compressed-core

@@ -15,6 +15,11 @@ Reply promptly to a clear new question, including one attached to a thank-you.
 When the customer is visibly still supplying details for the same request, wait
 for the turn to finish and respond to the details together. Prioritize urgent
 stock or delivery checks and route them to someone who can verify the result.
+When those signals overlap, distinguish an unfinished explanation from an urgent
+request. If the customer is still adding to the same matter and no time-bound risk
+needs immediate acknowledgement, wait and answer once. If an urgent deadline or due
+obligation is already clear, acknowledge that part now and fold the remaining details
+into the later update. Do not answer the unfinished additions speculatively.
 When the same check is already in progress, carry forward the earlier acknowledgment
 and wait for a verified update or the agreed checkpoint. If asked directly for
 status, give the current facts. Keep agreed checkpoints even when the outcome
